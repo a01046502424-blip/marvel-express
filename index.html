@@ -17,9 +17,16 @@
 <meta property="og:url" content="https://a01046502424-blip.github.io/marvel-express/">
 <meta property="og:title" content="마블익스프레스 | 보관이사·포장이사 전문업체">
 <meta property="og:description" content="고양·파주·김포 포장이사, 수도권 서부 11개 지역 보관이사. 인테리어·리모델링과 입주 날짜 차이에 맞춘 보관이사 전문. 무료 견적 010-4650-2424.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://a01046502424-blip.github.io/marvel-express/storage-facility.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="마블익스프레스 직영 보관 창고와 보관 랙, 전용 컨테이너, 사다리차">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="마블익스프레스 | 보관이사·포장이사 전문업체">
 <meta name="twitter:description" content="고양·파주·김포 포장이사, 수도권 서부 11개 지역 보관이사. 무료 견적 010-4650-2424.">
+<meta name="twitter:image" content="https://a01046502424-blip.github.io/marvel-express/storage-facility.jpg">
+<meta name="twitter:image:alt" content="마블익스프레스 직영 보관 창고와 보관 랙, 전용 컨테이너, 사다리차">
 
 <script type="application/ld+json">
 {
@@ -27,6 +34,7 @@
   "@type": "MovingCompany",
   "name": "마블익스프레스",
   "alternateName": "MARVEL EXPRESS",
+  "image": "https://a01046502424-blip.github.io/marvel-express/storage-facility.jpg",
   "description": "마블익스프레스는 보관이사·포장이사 전문업체입니다. 고양시·파주시·김포시·부천시·인천 서구와 서울 강서구·양천구·영등포구·은평구·마포구·서대문구 등 수도권 서부 11개 지역에서 보관이사를, 고양시·파주시·김포시에서 포장이사를 진행합니다.",
   "telephone": "+82-10-4650-2424",
   "address": {
@@ -301,6 +309,28 @@
     font-size:13px;color:var(--muted);
   }
 
+  /* facility */
+  .facility{margin:26px 0 0;display:grid;gap:16px}
+  .facility-shot{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);background:#0d1b2b;
+  }
+  .facility-shot img{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover}
+  .facility-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .facility-caps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .facility-caps li{
+    position:relative;display:grid;gap:3px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:15px 17px 15px 36px;box-shadow:var(--shadow);
+  }
+  .facility-caps li::before{
+    content:"";position:absolute;left:19px;top:23px;width:7px;height:7px;border-radius:2px;
+    background:var(--amber);transform:rotate(45deg);
+  }
+  .facility-caps b{font-size:15px;color:var(--ink);letter-spacing:-0.01em}
+  .facility-caps span{font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .facility-note{margin:0;font-size:12px;color:var(--muted)}
+
   /* zones */
   .zone-panel{
     margin-top:26px;border-radius:24px;padding:26px 20px 22px;
@@ -475,6 +505,7 @@
     .wrap{padding:0 28px}
   }
   @media (min-width:900px){
+    .facility{grid-template-columns:.92fr 1.08fr;gap:30px;align-items:center}
     .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:38px;padding-top:34px}
     h1{font-size:clamp(31px,3.4vw,42px)}
     h2{font-size:clamp(28px,3.1vw,38px)}
@@ -641,6 +672,28 @@
         <p class="svc-note">평수와 짐 양만 알려주시면 포장이사 기준으로 견적을 안내해 드립니다.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="section tight" id="facility">
+  <div class="wrap">
+    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>FACILITY</p>
+    <h2>직영 보관시설 · 전용 장비</h2>
+    <p class="sub">짐을 어디에 두는지 보이면 더 안심되십니다. 보관이사에 쓰는 창고와 장비를 직접 운영합니다.</p>
+
+    <figure class="facility">
+      <div class="facility-shot">
+        <img src="storage-facility.jpg" alt="마블익스프레스 직영 보관 창고 외관, 실내 보관 랙, 전용 컨테이너, 사다리차" loading="lazy" width="1200" height="1200" decoding="async">
+      </div>
+      <div class="facility-side">
+        <ul class="facility-caps">
+          <li><b>실내 랙 보관 창고</b><span>짐을 바닥에 두지 않고 랙에 올려 보관합니다.</span></li>
+          <li><b>전용 컨테이너 보관</b><span>보관 기간이 긴 짐은 컨테이너 단위로 나눠 둡니다.</span></li>
+          <li><b>사다리차 직접 운용</b><span>사다리차가 필요한 현장도 자체 장비로 진행합니다.</span></li>
+        </ul>
+        <p class="facility-note">사진은 실제 운영 중인 보관 창고와 장비입니다.</p>
+      </div>
+    </figure>
   </div>
 </section>
 
