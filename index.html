@@ -391,6 +391,20 @@
   .zone-places{margin:0;font-size:14.5px;color:#cfdbe8;line-height:1.6;word-break:keep-all}
   .zone-foot{margin-top:18px;font-size:12.5px;color:#93a6bb;line-height:1.6;word-break:keep-all}
 
+  /* finish gallery */
+  .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+  .gal{
+    margin:0;display:flex;flex-direction:column;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);
+  }
+  .gal-shot{position:relative;aspect-ratio:1 / 1;overflow:hidden;background:#0d1b2b}
+  .gal-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .gal figcaption{
+    padding:11px 12px 12px;font-size:12.5px;line-height:1.42;
+    color:var(--muted);letter-spacing:-0.01em;word-break:keep-all;
+  }
+
   /* reviews */
   .rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .rev-count{
@@ -534,6 +548,8 @@
     .rev-grid{grid-template-columns:1fr 1fr;gap:16px}
     .trust-grid{grid-template-columns:repeat(3,1fr)}
     .steps{grid-template-columns:repeat(3,1fr)}
+    .gal-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+    .gal figcaption{font-size:12.5px;padding:11px 13px 13px}
     .section{padding:72px 0}
     .band{padding:46px 36px}
     .wrap{padding:0 28px}
@@ -791,6 +807,44 @@
       </ul>
 
       <p class="zone-foot">같은 팀이 권역별로 움직이며, 포장이사는 경기 북서부에서 함께 진행합니다. 목록에 없는 지역은 전화로 가능 여부를 확인해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="gallery">
+  <div class="wrap">
+    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>RESULT</p>
+    <h2>실제 작업 마무리</h2>
+    <p class="sub">이사와 포장을 마친 현장의 모습입니다. 그릇장과 옷장, 수납장까지 짐을 옮긴 자리는 이렇게 정리해서 나갑니다.</p>
+
+    <div class="gal-grid">
+      <figure class="gal">
+        <div class="gal-shot">
+          <img src="finish-kitchen-drawer.jpg" alt="아일랜드 하부 서랍에 수저와 그릇을 칸별로 정리한 주방" loading="lazy" width="1000" height="1000" decoding="async">
+        </div>
+        <figcaption>아일랜드 그릇·수저 정리</figcaption>
+      </figure>
+
+      <figure class="gal">
+        <div class="gal-shot">
+          <img src="finish-dressroom.jpg" alt="드레스룸 스타일러 옆으로 의류를 옷걸이에 줄 맞춰 정돈한 모습" loading="lazy" width="1000" height="1000" decoding="async">
+        </div>
+        <figcaption>드레스룸 의류·스타일러 정돈</figcaption>
+      </figure>
+
+      <figure class="gal">
+        <div class="gal-shot">
+          <img src="finish-kitchen-cabinet.jpg" alt="주방 상부장과 하부장에 그릇과 냄비를 종류별로 분류해 넣은 모습" loading="lazy" width="1000" height="1000" decoding="async">
+        </div>
+        <figcaption>주방 수납장 분류 정리</figcaption>
+      </figure>
+
+      <figure class="gal">
+        <div class="gal-shot">
+          <img src="finish-livingroom.jpg" alt="거실 벽면에 벽걸이 TV를 설치하고 바닥까지 마감한 모습" loading="lazy" width="1000" height="1000" decoding="async">
+        </div>
+        <figcaption>거실 설치·바닥 마감</figcaption>
+      </figure>
     </div>
   </div>
 </section>
