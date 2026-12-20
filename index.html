@@ -2,6 +2,13 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<!-- Google tag (Google Ads AW-18641665038 / GTM-NR7F3SQX) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NR7F3SQX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마블익스프레스 | 보관·포장이사 · 가전청소 · 에어컨 이전설치</title>
 <meta name="description" content="고양·파주·김포 보관이사·포장이사 전문 마블익스프레스. 세탁기·에어컨 분해청소와 벽걸이·스탠드 에어컨 이전설치까지 이사 날 한 번에 원스탑 견적. 성석동 직영 실내창고 항온항습·캡스 24시·세스코. 서울 서부·부천·인천 서구 보관이사. 무료 견적 010-4650-2424.">
@@ -1520,6 +1527,29 @@
   }
 
   refresh();
+})();
+</script>
+
+<!-- Google Ads conversion tracking: 홈페이지 견적 접수(#apply) / 전화·문자 클릭 -->
+<script>
+(function () {
+  var QUOTE_CONVERSION = 'AW-18641665038/XNAbCL6pqtAdEI74hLlF';
+  var CONTACT_CONVERSION = 'AW-18641665038/RmqZCOWyqtAdEI74hLlF';
+  function trackConversion(sendTo) {
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'conversion', { 'send_to': sendTo, 'value': 1.0, 'currency': 'KRW' });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if (a.id === 'applySms') { trackConversion(QUOTE_CONVERSION); return; }
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0 || href.indexOf('sms:') === 0) trackConversion(CONTACT_CONVERSION);
+  }, true);
+  var applyForm = document.getElementById('applyForm');
+  if (applyForm) {
+    applyForm.addEventListener('submit', function () { trackConversion(QUOTE_CONVERSION); });
+  }
 })();
 </script>
 
