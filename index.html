@@ -278,16 +278,13 @@
     --ink:#111b28;
     --muted:#5c6878;
     --line:#e4ded3;
-    --navy:#0b1829;
-    --navy-2:#14283f;
     --amber:#f2a01a;
     --amber-hi:#ffb733;
     --amber-deep:#a96c00;
     --amber-soft:#fff3dd;
     --blue-soft:#edf4fc;
     --blue-deep:#2c5580;
-    --shadow:0 12px 32px rgba(13,27,46,.08);
-    --radius:20px;
+    --shadow:0 10px 26px rgba(13,27,46,.07);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -300,568 +297,315 @@
       --amber-soft:#2a2110;
       --blue-soft:#16273a;
       --blue-deep:#9dc2e8;
-      --shadow:0 12px 32px rgba(0,0,0,.4);
+      --shadow:0 10px 26px rgba(0,0,0,.4);
     }
   }
 
   *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
   body{
     margin:0;
     background:var(--paper);
     color:var(--ink);
     font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-    font-size:16px;
-    line-height:1.66;
-    letter-spacing:-0.012em;
+    font-size:15.5px;line-height:1.6;letter-spacing:-0.012em;
     overflow-x:hidden;
-    padding-bottom:calc(98px + env(safe-area-inset-bottom));
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
   }
-  h1,h2,h3{font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;margin:0;line-height:1.24;letter-spacing:-0.005em}
+  h1,h2,h3{font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;margin:0;line-height:1.26;letter-spacing:-0.005em}
   p{margin:0}
   a{color:inherit}
   img,svg{max-width:100%}
-  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
   .mono{font-family:"JetBrains Mono","Pretendard",monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
 
-  /* ---------- header ---------- */
-  .site-head{position:relative;z-index:2}
-  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:6px}
-  .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#eef4fb}
-  .mark{
-    width:42px;height:42px;flex:0 0 42px;border-radius:13px;
-    background:linear-gradient(150deg,#ffc04d,#ef9a0c);
-    display:grid;place-items:center;
-    box-shadow:0 6px 16px rgba(242,160,26,.35);
-  }
-  .mark svg{width:24px;height:24px;display:block}
-  .brand-txt{display:flex;flex-direction:column;line-height:1.15}
-  .brand-txt strong{font-size:16.5px;letter-spacing:-0.03em;white-space:nowrap}
-  .brand-txt small{font-size:9.5px;letter-spacing:.24em;color:#8fa5bd;margin-top:2px}
-  .head-call{
-    display:inline-flex;align-items:center;gap:7px;
-    padding:9px 14px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.24);
-    color:#f3f7fc;text-decoration:none;font-size:13.5px;font-weight:600;
-    background:rgba(255,255,255,.05);white-space:nowrap;
-  }
-  .head-call svg{width:15px;height:15px;color:var(--amber-hi)}
+  .sec{padding:30px 0 0}
+  .sec h2{font-size:clamp(19px,5vw,26px);word-break:keep-all}
+  .sec .lead{margin-top:5px;font-size:12px;color:var(--muted);word-break:keep-all}
 
-  /* ---------- hero ---------- */
+  /* ---------- header + hero ---------- */
   .hero{
     position:relative;overflow:hidden;
     background:
-      radial-gradient(760px 380px at 88% -8%, rgba(242,160,26,.22), transparent 62%),
+      radial-gradient(720px 360px at 88% -8%, rgba(242,160,26,.22), transparent 62%),
       linear-gradient(168deg,#0a1626 0%,#132844 58%,#0d1e33 100%);
-    color:#eaf1f9;
-    padding-bottom:54px;
+    color:#eaf1f9;padding-bottom:30px;
   }
-  .hero::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:repeating-linear-gradient(116deg,rgba(255,255,255,.035) 0 1px,transparent 1px 15px);
-  }
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(116deg,rgba(255,255,255,.035) 0 1px,transparent 1px 15px)}
   .hero > *{position:relative;z-index:1}
-  .hero-grid{display:grid;gap:30px;padding-top:26px}
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#eef4fb}
+  .mark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:linear-gradient(150deg,#ffc04d,#ef9a0c);display:grid;place-items:center;box-shadow:0 6px 16px rgba(242,160,26,.35)}
+  .mark svg{width:22px;height:22px;display:block}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15}
+  .brand-txt strong{font-size:16.5px;letter-spacing:-0.03em;white-space:nowrap}
+  .brand-txt small{font-size:9px;letter-spacing:.24em;color:#8fa5bd;margin-top:2px}
+  .head-call{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.24);color:#f3f7fc;text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.05);white-space:nowrap}
+  .head-call svg{width:15px;height:15px;color:var(--amber-hi)}
 
-  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#ffce7a}
-  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--amber-hi);box-shadow:0 0 0 4px rgba(242,160,26,.18)}
-  h1{font-size:clamp(27px,7.2vw,36px);margin-top:14px;word-break:keep-all}
-  h1 .line{display:block}
-  h1 em{font-style:normal;color:var(--amber-hi);position:relative}
-  .lede{margin-top:16px;color:#bccbdc;font-size:clamp(14.5px,3.9vw,16.5px);max-width:44ch;word-break:keep-all}
-  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    padding:15px 20px;border-radius:14px;
-    font-size:15.5px;font-weight:700;text-decoration:none;
-    border:1px solid transparent;
-    transition:transform .15s ease,filter .15s ease;
-    white-space:nowrap;
-  }
+  .hero-inner{padding-top:22px}
+  .kicker{display:inline-flex;align-items:flex-start;gap:7px;font-size:12px;font-weight:700;line-height:1.45;letter-spacing:.01em;color:#ffce7a;word-break:keep-all}
+  .kicker .dot{width:6px;height:6px;margin-top:6px;flex:0 0 6px;border-radius:50%;background:var(--amber-hi);box-shadow:0 0 0 4px rgba(242,160,26,.18)}
+  h1{font-size:clamp(29px,8vw,44px);margin-top:10px;word-break:keep-all}
+  h1 em{font-style:normal;color:var(--amber-hi)}
+  .hero-note{margin-top:6px;font-size:11.5px;color:#8ea3ba}
+
+  .trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .tc{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 11px;border-radius:14px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13)}
+  .tc-ico{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;background:rgba(242,160,26,.16);color:var(--amber-hi)}
+  .tc-ico svg{width:17px;height:17px}
+  .tc-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+  .tc-txt b{font-size:13.5px;font-weight:700;letter-spacing:-0.01em}
+  .tc-txt span{font-size:10.5px;line-height:1.35;color:#9fb2c7;margin-top:2px;word-break:keep-all}
+  .hero-foot{margin-top:8px;font-size:10.5px;color:#7f93aa}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 14px;border-radius:13px;font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;border:1px solid transparent;white-space:nowrap;text-align:center;cursor:pointer}
   .btn svg{width:18px;height:18px;flex:0 0 18px}
   .btn:active{transform:translateY(1px)}
   .btn-amber{background:linear-gradient(180deg,#ffbd45,#f09b0e);color:#1b1305;box-shadow:0 10px 22px rgba(242,160,26,.3)}
-  .btn-amber:hover{filter:brightness(1.03)}
   .btn-ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24);color:#f1f6fc}
-  .btn-line{background:transparent;border-color:var(--line);color:var(--ink)}
-  .btn-amber .num,.btn-ghost .num{font-size:15px}
+  .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .hero-cta .btn{padding:15px 6px;font-size:14px;gap:6px}
+  .hero-cta .btn svg{width:16px;height:16px;flex:0 0 16px}
 
-  .trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0}
-  .trust li{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.17);font-size:12.5px;font-weight:600;line-height:1.3;color:#e8f0f9;letter-spacing:-0.01em;word-break:keep-all}
-  .trust svg{width:13px;height:13px;color:var(--amber-hi);flex:0 0 13px}
-  .hero-jump{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-  .hero-jump a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:700;color:#eef4fb;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.32);white-space:nowrap}
-  .hero-jump a:active{transform:translateY(1px)}
-  .hero-jump a svg{width:15px;height:15px;flex:0 0 15px;color:var(--amber-hi)}
+  /* ---------- steps ---------- */
+  .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .step{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px 11px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+  .step-no{font-family:"JetBrains Mono","Pretendard",monospace;font-size:10.5px;font-weight:700;color:var(--amber-deep);letter-spacing:.04em;line-height:1}
+  .step svg{width:22px;height:22px;color:var(--ink)}
+  .step b{font-size:13px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;line-height:1.3}
 
-  .hero-art{position:relative;max-width:460px;width:100%;justify-self:center;display:none}
-  .hero-art svg{display:block;width:100%;height:auto}
+  /* ---------- cost promise ---------- */
+  .cost{position:relative;overflow:hidden;margin-top:2px;border-radius:20px;padding:18px 16px 16px;background:radial-gradient(420px 220px at 100% 0%,rgba(242,160,26,.24),transparent 70%),linear-gradient(165deg,#0c1a2c,#16293f 60%,#0f2036);color:#e9f0f8;box-shadow:0 14px 32px rgba(10,22,38,.22)}
+  .cost-ok{display:flex;align-items:center;gap:11px}
+  .cost-ok .co-ico{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;background:rgba(242,160,26,.18);color:#ffce7a}
+  .cost-ok .co-ico svg{width:20px;height:20px}
+  .cost-ok small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#ffc46a;line-height:1.3}
+  .cost-ok b{display:block;font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;font-size:21px;line-height:1.25;color:#fff;letter-spacing:-0.005em;word-break:keep-all}
+  .cost-sub{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:12.5px;font-weight:600;color:#cfdbe8;word-break:keep-all}
+  .cost-sub svg{width:15px;height:15px;flex:0 0 15px;color:#ffc46a}
+  .cost-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .cost-chips span{display:flex;align-items:center;gap:5px;min-width:0;padding:8px 8px 8px 9px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:11.5px;font-weight:600;letter-spacing:-0.03em;color:#e6eef7;white-space:nowrap}
+  .cost-chips span::before{content:"";width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:var(--amber-hi)}
 
-  /* ---------- sections ---------- */
-  .section{padding:56px 0}
-  .section.tight{padding-top:40px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--amber-deep)}
-  .eyebrow .sq{width:8px;height:8px;border-radius:2px;background:var(--amber);transform:rotate(45deg)}
-  h2{font-size:clamp(22px,5.8vw,34px);margin-top:12px;word-break:keep-all}
-  .sub{margin-top:12px;color:var(--muted);font-size:15px;max-width:56ch;word-break:keep-all}
+  /* ---------- photo strip ---------- */
+  .gal-sec .strip{display:flex;gap:10px;overflow-x:auto;margin:12px -18px 0;padding:2px 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .strip::-webkit-scrollbar{display:none}
+  .shot{position:relative;flex:0 0 60%;max-width:238px;margin:0;aspect-ratio:1 / 1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1b2b;box-shadow:var(--shadow);scroll-snap-align:start}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 11px 9px;font-size:11.5px;font-weight:600;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(6,14,24,.85));word-break:keep-all}
 
-  /* service cards */
-  .svc-grid{display:grid;gap:16px;margin-top:26px}
-  .svc{
-    position:relative;overflow:hidden;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px 22px;box-shadow:var(--shadow);
-  }
-  .svc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent,var(--amber))}
-  .svc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .svc-ico{
-    width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;
-    background:var(--amber-soft);color:var(--amber-deep);
-  }
-  .svc-ico svg{width:23px;height:23px}
-  .svc h3{font-size:22px}
-  .svc p.desc{margin-top:14px;color:var(--muted);font-size:14.5px;word-break:keep-all}
-  .svc ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px;font-size:14.5px}
-  .svc li{display:flex;gap:9px;align-items:flex-start;word-break:keep-all}
-  .svc li::before{
-    content:"";flex:0 0 7px;width:7px;height:7px;margin-top:9px;border-radius:2px;
-    background:var(--accent,var(--amber));transform:rotate(45deg);
-  }
-  .svc-note{
-    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
-    font-size:13px;color:var(--muted);
-  }
+  /* ---------- one-stop apply ---------- */
+  .apply{margin-top:2px;border-radius:20px;padding:18px 16px 16px;background:radial-gradient(420px 220px at 100% 0%,rgba(242,160,26,.2),transparent 70%),linear-gradient(165deg,#0c1a2c,#16293f 60%,#0f2036);color:#e9f0f8;box-shadow:0 14px 32px rgba(10,22,38,.24)}
+  .apply-title{font-size:20px;color:#fff}
+  .apply-sub{margin-top:4px;font-size:12.5px;color:#b9c9dc;word-break:keep-all}
+  .apply-form{margin-top:14px;display:grid;gap:12px}
+  .field{border:0;margin:0;padding:0;min-width:0}
+  .field-label{display:block;margin:0 0 6px;padding:0;font-size:11.5px;font-weight:700;color:#ffd18a;letter-spacing:.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{position:relative;display:inline-flex}
+  .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .chip span{display:inline-flex;align-items:center;padding:8px 11px;border-radius:10px;font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#d7e2ee}
+  .chip input:checked + span{background:linear-gradient(180deg,#ffc95e,#f2a01a);color:#1b1305;border-color:transparent}
+  .chip input:focus-visible + span{outline:2px solid #ffce7a;outline-offset:2px}
+  .apply-row{display:grid;gap:12px}
+  .apply-input{width:100%;margin:0;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f1f6fc;font-family:inherit;font-size:13.5px;line-height:1.45;color-scheme:dark}
+  .apply-input::placeholder{color:#8296ac}
+  .apply-input:focus{outline:none;border-color:rgba(255,206,122,.7);background:rgba(255,255,255,.1)}
+  textarea.apply-input{min-height:44px;resize:none}
+  .apply-preview{margin:0;padding:10px 12px;border-radius:11px;white-space:pre-line;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.22);font-size:11.5px;line-height:1.6;color:#c7d5e5;word-break:keep-all}
+  .apply-actions{display:grid;grid-template-columns:1.15fr .85fr;gap:8px}
+  .apply-actions .btn{padding:13px 6px;font-size:13.5px;border-radius:12px}
+  .apply-note{font-size:10.5px;line-height:1.5;color:#93a6bb;word-break:keep-all}
+  .mini{margin-top:2px;border-top:1px dashed rgba(255,255,255,.16);padding-top:10px}
+  .mini summary{cursor:pointer;font-size:12px;font-weight:700;color:#ffd18a;list-style:none;display:flex;align-items:center;gap:6px}
+  .mini summary::-webkit-details-marker{display:none}
+  .mini summary::after{content:"+";font-weight:800;margin-left:auto}
+  .mini[open] summary::after{content:"–"}
+  .mini ul{margin:8px 0 0;padding:0 0 0 16px;font-size:12px;line-height:1.75;color:#c7d5e5;word-break:keep-all}
 
-  /* facility */
-  .facility{margin:26px 0 0;display:grid;gap:16px}
-  .facility-shot{
-    position:relative;border-radius:var(--radius);overflow:hidden;
-    border:1px solid var(--line);box-shadow:var(--shadow);background:#0d1b2b;
-  }
-  .facility-shot img{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover}
-  .facility-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-  .facility-caps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .facility-caps li{
-    position:relative;display:grid;gap:3px;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:15px 17px 15px 36px;box-shadow:var(--shadow);
-  }
-  .facility-caps li::before{
-    content:"";position:absolute;left:19px;top:23px;width:7px;height:7px;border-radius:2px;
-    background:var(--amber);transform:rotate(45deg);
-  }
-  .facility-caps b{font-size:15px;color:var(--ink);letter-spacing:-0.01em}
-  .facility-caps span{font-size:13.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
-  .facility-note{margin:0;font-size:12px;color:var(--muted)}
+  /* ---------- FAQ ---------- */
+  .faq-list{display:grid;gap:8px;margin-top:12px}
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:9px;padding:14px 14px;font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;word-break:keep-all}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+  .faq-q{flex:0 0 auto;font-family:"JetBrains Mono","Pretendard",monospace;font-size:11px;font-weight:700;color:#1b1305;background:linear-gradient(180deg,#ffc95e,#f2a01a);border-radius:6px;padding:3px 6px;margin-top:1px}
+  .faq-item summary .faq-t{flex:1 1 auto;min-width:0}
+  .faq-item summary .faq-ic{flex:0 0 auto;width:17px;height:17px;margin-top:2px;color:var(--amber-deep);transition:transform .15s ease}
+  .faq-item[open] summary .faq-ic{transform:rotate(45deg)}
+  .faq-a{padding:0 14px 14px;font-size:13.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+  .faq-a b{color:var(--ink);font-weight:700}
+  .faq-note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
 
-  /* facility systems */
-  .facility-sys{
-    position:relative;overflow:hidden;border-radius:18px;
-    padding:18px 18px 16px;
-    background:linear-gradient(160deg,#0c1a2c,#16293f 62%,#0f2036);
-    color:#e9f0f8;box-shadow:0 14px 30px rgba(10,22,38,.24);
-  }
-  .facility-sys::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(320px 180px at 100% 0%, rgba(242,160,26,.22), transparent 70%);
-  }
-  .facility-sys > *{position:relative;z-index:1}
-  .facility-sys-kicker{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#ffc46a}
-  .facility-sys-title{margin-top:6px;font-family:"Do Hyeon","Pretendard",sans-serif;font-size:19px;line-height:1.3;color:#fff;letter-spacing:-0.01em;word-break:keep-all}
+  /* ---------- more info accordion ---------- */
+  .more-list{display:grid;gap:8px;margin-top:12px}
+  .acc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 13px;font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-0.012em;word-break:keep-all}
+  .acc > summary::-webkit-details-marker{display:none}
+  .acc > summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+  .acc-ico{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-deep)}
+  .acc-ico svg{width:17px;height:17px}
+  .acc-t{flex:1 1 auto;min-width:0}
+  .acc-ic{flex:0 0 auto;width:17px;height:17px;color:var(--amber-deep);transition:transform .15s ease}
+  .acc[open] > summary .acc-ic{transform:rotate(45deg)}
+  .acc-body{padding:0 13px 15px}
+  .acc-h{font-size:16px}
+  .acc-lead{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .acc-sub{margin-top:16px}
+
+  /* service cards (inside details) */
+  .svc-grid{display:grid;gap:10px;margin-top:10px}
+  .svc{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+  .svc-head{display:flex;align-items:center;gap:9px}
+  .svc-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-deep)}
+  .svc-ico svg{width:18px;height:18px}
+  .svc h3{font-size:16.5px}
+  .svc p.desc{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.6;word-break:keep-all}
+  .svc ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13px;line-height:1.55}
+  .svc li{display:flex;gap:8px;align-items:flex-start;word-break:keep-all}
+  .svc li::before{content:"";flex:0 0 6px;width:6px;height:6px;margin-top:7px;border-radius:2px;background:var(--accent,var(--amber));transform:rotate(45deg)}
+  .svc-note{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
+
+  /* facility (inside details) */
+  .facility{margin:10px 0 0;display:grid;gap:10px}
+  .facility-sys{position:relative;overflow:hidden;border-radius:16px;padding:15px 14px 13px;background:linear-gradient(160deg,#0c1a2c,#16293f 62%,#0f2036);color:#e9f0f8}
+  .facility-sys-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#ffc46a}
+  .facility-sys-title{margin-top:4px;font-family:"Do Hyeon","Pretendard",sans-serif;font-size:17px;line-height:1.3;color:#fff}
   .facility-sys-title em{font-style:normal;color:#ffce7a}
-  .facility-sys-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-  .facility-sys-list li{
-    display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;
-    padding:10px 12px;border-radius:12px;
-    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
-  }
-  .facility-sys-list .si{
-    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
-    background:rgba(242,160,26,.16);color:#ffce7a;
-  }
-  .facility-sys-list .si svg{width:16px;height:16px}
-  .facility-sys-list b{display:block;font-size:14.5px;line-height:1.35;color:#fff;letter-spacing:-0.01em;word-break:keep-all}
-  .facility-sys-list .st span{display:block;margin-top:2px;font-size:12.5px;line-height:1.5;color:#b8c8da;word-break:keep-all}
+  .facility-sys-list{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:7px}
+  .facility-sys-list li{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1)}
+  .facility-sys-list .si{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(242,160,26,.16);color:#ffce7a}
+  .facility-sys-list .si svg{width:15px;height:15px}
+  .facility-sys-list b{display:block;font-size:13.5px;line-height:1.35;color:#fff;letter-spacing:-0.01em;word-break:keep-all}
+  .facility-sys-list .st span{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:#b8c8da;word-break:keep-all}
+  .facility-caps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .facility-caps li{position:relative;display:grid;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:11px 12px 11px 30px}
+  .facility-caps li::before{content:"";position:absolute;left:15px;top:18px;width:6px;height:6px;border-radius:2px;background:var(--amber);transform:rotate(45deg)}
+  .facility-caps b{font-size:13.5px;color:var(--ink);letter-spacing:-0.01em}
+  .facility-caps span{font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .facility-note{margin:0;font-size:11.5px;color:var(--muted)}
 
-  /* zones */
-  .zone-panel{
-    margin-top:26px;border-radius:24px;padding:26px 20px 22px;
-    background:linear-gradient(165deg,#0c1a2c,#16293f 60%,#0f2036);
-    color:#e9f0f8;position:relative;overflow:hidden;
-    box-shadow:0 18px 40px rgba(10,22,38,.28);
-  }
-  .zone-panel::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(420px 220px at 100% 0%, rgba(242,160,26,.2), transparent 70%);
-  }
-  .zone-panel > *{position:relative;z-index:1}
-  .zone-kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffc46a}
-  .zone-rows{list-style:none;margin:18px 0 0;padding:0}
-  .zone-row{display:grid;gap:7px;padding:15px 0;border-top:1px solid rgba(255,255,255,.1)}
+  /* zones (inside details) */
+  .zone-panel{margin-top:10px;border-radius:18px;padding:16px 14px 14px;background:linear-gradient(165deg,#0c1a2c,#16293f 60%,#0f2036);color:#e9f0f8;position:relative;overflow:hidden}
+  .zone-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#ffc46a}
+  .zone-rows{list-style:none;margin:12px 0 0;padding:0}
+  .zone-row{display:grid;gap:5px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1)}
   .zone-row:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
-  .zone-id{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .zone-name{font-size:14.5px;font-weight:700;color:#f4f8fd;letter-spacing:-0.01em}
-  .zone-tag{
-    font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;
-    background:rgba(255,255,255,.13);color:#c3d3e5;border:1px solid rgba(255,255,255,.08);
-  }
+  .zone-id{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .zone-name{font-size:13.5px;font-weight:700;color:#f4f8fd;letter-spacing:-0.01em}
+  .zone-tag{font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.13);color:#c3d3e5;border:1px solid rgba(255,255,255,.08)}
   .zone-tag.both{background:var(--amber);color:#1b1305;border-color:transparent}
-  .zone-places{margin:0;font-size:14.5px;color:#cfdbe8;line-height:1.6;word-break:keep-all}
-  .zone-foot{margin-top:18px;font-size:12.5px;color:#93a6bb;line-height:1.6;word-break:keep-all}
+  .zone-places{margin:0;font-size:13.5px;color:#cfdbe8;line-height:1.55;word-break:keep-all}
+  .zone-foot{margin-top:12px;font-size:12px;color:#93a6bb;line-height:1.55;word-break:keep-all}
 
-  /* finish gallery */
-  .gal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
-  .gal{
-    margin:0;display:flex;flex-direction:column;overflow:hidden;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    box-shadow:var(--shadow);
-  }
-  .gal-shot{position:relative;aspect-ratio:1 / 1;overflow:hidden;background:#0d1b2b}
-  .gal-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-  .gal figcaption{
-    padding:11px 12px 12px;font-size:12.5px;line-height:1.42;
-    color:var(--muted);letter-spacing:-0.01em;word-break:keep-all;
-  }
-
-  /* reviews */
-  .rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .rev-count{
-    display:inline-flex;align-items:center;gap:6px;flex:none;
-    padding:7px 12px;border-radius:999px;
-    background:var(--card);border:1px solid var(--line);
-    font-size:12px;color:var(--muted);box-shadow:var(--shadow);white-space:nowrap;
-  }
-  .rev-count b{font-family:"JetBrains Mono","Pretendard",monospace;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+  /* reviews (inside details) */
+  .rev-count{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .rev-count b{font-family:"JetBrains Mono","Pretendard",monospace;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
   .rev-count .st{color:var(--amber);letter-spacing:.06em}
-
-  .rev-grid{display:grid;gap:14px;margin-top:24px}
-  .rev{
-    display:flex;flex-direction:column;
-    background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:20px 20px 16px;box-shadow:var(--shadow);
-  }
-  .rev-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .rev-stars{display:inline-flex;align-items:center;gap:7px}
-  .rev-stars .stars{height:12px;width:auto;display:block;flex:0 0 auto;color:var(--amber)}
-  .rev-stars b{font-family:"JetBrains Mono","Pretendard",monospace;font-size:12.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
-  .rev-src{
-    display:inline-flex;align-items:center;gap:4px;flex:none;
-    font-size:10.5px;font-weight:600;
-    padding:4px 8px;border-radius:7px;border:1px solid transparent;white-space:nowrap;
-  }
+  .rev-grid{display:grid;gap:9px;margin-top:10px}
+  .rev{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 13px 11px}
+  .rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rev-stars{display:inline-flex;align-items:center;gap:5px;color:var(--amber);font-size:12px}
+  .rev-stars b{font-family:"JetBrains Mono","Pretendard",monospace;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+  .rev-src{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;border:1px solid transparent;white-space:nowrap}
   .rev-src b{font-weight:800;letter-spacing:-0.01em}
   .rev-src.zip{background:var(--amber-soft);color:var(--amber-deep);border-color:rgba(242,160,26,.3)}
   .rev-src.miso{background:var(--blue-soft);color:var(--blue-deep);border-color:rgba(63,107,156,.26)}
-  .rev-body{margin:13px 0 0;font-size:14.5px;line-height:1.74;color:var(--ink);word-break:keep-all;flex:1}
-  .rev-meta{
-    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-    margin-top:auto;padding-top:14px;font-size:11.5px;color:var(--muted);
-  }
+  .rev-body{margin:9px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink);word-break:keep-all;flex:1}
+  .rev-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:10px;font-size:11px;color:var(--muted)}
   .rev-date{letter-spacing:-0.02em}
   .rev-sep{width:1px;height:9px;background:var(--line);flex:0 0 1px}
-  .rev-tag{
-    margin-left:auto;
-    font-size:10.5px;font-weight:700;letter-spacing:0;
-    color:var(--amber-deep);background:var(--amber-soft);
-    border:1px solid rgba(242,160,26,.24);border-radius:6px;
-    padding:3px 7px;white-space:nowrap;
-  }
-  .rev-note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+  .rev-tag{margin-left:auto;font-size:10px;font-weight:700;color:var(--amber-deep);background:var(--amber-soft);border:1px solid rgba(242,160,26,.24);border-radius:6px;padding:3px 7px;white-space:nowrap}
+  .rev-note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
 
-  /* trust */
-  .trust-grid{display:grid;gap:14px;margin-top:26px}
-  .trust-card{
-    background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:22px;box-shadow:var(--shadow);
-  }
-  .trust-card .ring{
-    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(242,160,26,.14);color:var(--amber-deep);margin-bottom:14px;
-  }
-  .trust-card .ring svg{width:20px;height:20px}
-  .trust-card h3{font-size:18px}
-  .trust-card p{margin-top:8px;font-size:14px;color:var(--muted);word-break:keep-all}
+  /* facts + promise (inside details) */
+  .facts{margin-top:10px;padding:14px 14px 4px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+  .facts h3{font-size:14.5px}
+  .facts dl{margin:8px 0 0}
+  .facts .fact{padding:9px 0;border-top:1px dashed var(--line)}
+  .facts dt{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--amber-deep)}
+  .facts dd{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+  .trust-grid{display:grid;gap:9px;margin-top:10px}
+  .trust-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px}
+  .trust-card .ring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(242,160,26,.14);color:var(--amber-deep);margin-bottom:8px}
+  .trust-card .ring svg{width:17px;height:17px}
+  .trust-card h3{font-size:15px}
+  .trust-card p{margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
 
-  /* steps */
-  .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;counter-reset:step}
-  .step{
-    position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
-    padding:20px 20px 20px 20px;box-shadow:var(--shadow);
-  }
-  .step-top{display:flex;align-items:center;gap:10px}
-  .step-no{
-    font-family:"JetBrains Mono","Pretendard",monospace;
-    font-size:13px;font-weight:700;color:#1b1305;
-    background:linear-gradient(180deg,#ffc95e,#f2a01a);
-    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 30px;
-  }
-  .step h3{font-size:17px}
-  .step p{margin-top:6px;font-size:14px;color:var(--muted);word-break:keep-all}
-
-  /* final band */
-  .band{
-    margin-top:8px;border-radius:26px;padding:34px 22px;
-    background:
-      radial-gradient(520px 260px at 12% 110%, rgba(242,160,26,.24), transparent 65%),
-      linear-gradient(160deg,#0d1c2f,#172c46);
-    color:#eef4fb;text-align:center;
-    box-shadow:0 20px 44px rgba(10,22,38,.26);
-  }
-  .band h2{color:#fff}
-  .band p{margin-top:12px;color:#b9c9dc;font-size:14.5px}
-  .band .phone{
-    display:block;margin-top:18px;
-    font-family:"JetBrains Mono","Pretendard",monospace;
-    font-size:clamp(25px,7.6vw,38px);font-weight:700;color:#ffd18a;
-    text-decoration:none;letter-spacing:-0.02em;
-  }
-  .band .cta-row{justify-content:center}
-  .checklist{
-    margin:24px auto 0;max-width:520px;text-align:left;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
-    border-radius:14px;padding:16px 16px 14px;
-  }
-  .checklist strong{display:block;font-size:13px;color:#ffd18a;letter-spacing:.02em;margin-bottom:8px}
-  .checklist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px;color:#cfdbe8}
-  .checklist li{display:flex;gap:8px}
-  .checklist li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber-hi);margin-top:9px;flex:0 0 5px}
-
-  /* footer */
-  footer{padding:36px 0 28px;border-top:1px solid var(--line);margin-top:56px}
-  .foot-brand{font-family:"Do Hyeon","Pretendard",sans-serif;font-size:18px}
-  .foot-meta{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.85;word-break:keep-all}
-  .foot-meta b{font-weight:600;color:var(--ink)}
-  .foot-phone{margin-top:12px;font-size:14px;font-weight:700}
-  .foot-phone a{text-decoration:none;color:var(--amber-deep)}
-
-  /* fixed CTA bar */
-  .cta-bar{
-    position:fixed;left:0;right:0;bottom:0;z-index:60;
-    background:rgba(9,17,28,.9);
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    border-top:1px solid rgba(255,255,255,.1);
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  }
-  .cta-bar-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .cta-bar .btn{padding:14px 12px;font-size:15px;border-radius:13px}
-  .cta-bar .btn-ghost{background:rgba(255,255,255,.08)}
-
-  .toast{
-    position:fixed;left:50%;transform:translateX(-50%);
-    bottom:calc(88px + env(safe-area-inset-bottom));z-index:70;
-    display:flex;align-items:center;gap:10px;
-    max-width:calc(100% - 28px);
-    background:#12253c;color:#eef4fb;
-    border:1px solid rgba(255,255,255,.18);border-radius:14px;
-    padding:10px 12px;font-size:13px;line-height:1.4;
-    box-shadow:0 14px 34px rgba(0,0,0,.45);
-  }
-  .toast[hidden]{display:none}
-  .toast b{color:#ffd18a;font-weight:700;user-select:all;-webkit-user-select:all}
-
-  /* ---------- add-on: home appliance ---------- */
-  .quick-nav{
-    display:flex;gap:8px;overflow-x:auto;margin-top:26px;padding-bottom:2px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  }
-  .quick-nav::-webkit-scrollbar{display:none}
-  .quick-nav a{
-    flex:0 0 auto;padding:9px 14px;border-radius:999px;
-    border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);
-    color:#e2edf9;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;
-  }
-  .quick-nav a.hot{background:linear-gradient(180deg,#ffc95e,#f2a01a);color:#1b1305;border-color:transparent}
-
-  .apply{
-    margin-top:20px;border-radius:24px;padding:24px 20px 20px;
-    background:linear-gradient(165deg,#0c1a2c,#16293f 60%,#0f2036);
-    color:#e9f0f8;position:relative;overflow:hidden;
-    box-shadow:0 18px 40px rgba(10,22,38,.28);
-  }
-  .apply::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(420px 220px at 100% 0%, rgba(242,160,26,.2), transparent 70%);
-  }
-  .apply > *{position:relative;z-index:1}
-  .apply-kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffc46a}
-  .apply-title{margin-top:7px;font-size:21px;color:#fff}
-  .apply-sub{margin-top:8px;font-size:13.5px;line-height:1.6;color:#b9c9dc;word-break:keep-all;max-width:52ch}
-  .apply-form{margin-top:18px;display:grid;gap:15px}
-  .field{border:0;margin:0;padding:0;min-width:0}
-  .field-label{display:block;margin:0 0 8px;padding:0;font-size:12.5px;font-weight:700;color:#ffd18a;letter-spacing:.02em}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{position:relative;display:inline-flex}
-  .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-  .chip span{
-    display:inline-flex;align-items:center;padding:9px 13px;border-radius:11px;
-    font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;
-    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#d7e2ee;
-    transition:background .15s ease,color .15s ease,border-color .15s ease;
-  }
-  .chip input:checked + span{
-    background:linear-gradient(180deg,#ffc95e,#f2a01a);color:#1b1305;border-color:transparent;
-    box-shadow:0 8px 18px rgba(242,160,26,.24);
-  }
-  .chip input:focus-visible + span{outline:2px solid #ffce7a;outline-offset:2px}
-  .apply-row{display:grid;gap:15px}
-  .apply-input{
-    width:100%;margin:0;padding:11px 13px;border-radius:12px;
-    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
-    color:#f1f6fc;font-family:inherit;font-size:14px;line-height:1.5;color-scheme:dark;
-  }
-  .apply-input::placeholder{color:#8296ac}
-  .apply-input:focus{outline:none;border-color:rgba(255,206,122,.7);background:rgba(255,255,255,.1)}
-  textarea.apply-input{min-height:76px;resize:vertical}
-  .apply-preview{
-    margin:0;padding:12px 14px;border-radius:12px;white-space:pre-line;
-    background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.22);
-    font-size:12.5px;line-height:1.65;color:#c7d5e5;word-break:keep-all;
-  }
-  .apply-actions{display:flex;flex-wrap:wrap;gap:9px}
-  .apply-actions .btn{flex:1 1 150px;padding:14px 16px;font-size:14.5px;border-radius:13px}
-  .apply-actions .btn-amber{flex-basis:100%}
-  .apply-note{margin:0;font-size:11.5px;line-height:1.6;color:#93a6bb;word-break:keep-all}
-
-  /* tips banner */
-  .tips-banner{
-    display:flex;align-items:center;gap:10px;margin:0;
-    padding:13px 16px;border-radius:14px;text-decoration:none;
-    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
-    font-size:13.5px;line-height:1.45;color:var(--ink);word-break:keep-all;
-    transition:border-color .15s ease;
-  }
+  /* tips banner + footer */
+  .tips-banner{display:flex;align-items:center;gap:10px;margin-top:26px;padding:12px 14px;border-radius:14px;text-decoration:none;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;line-height:1.45;color:var(--ink);word-break:keep-all}
   .tips-banner:hover{border-color:rgba(242,160,26,.45)}
   .tips-banner .tb-emoji{font-size:16px;line-height:1;flex:0 0 auto}
   .tips-banner .tb-txt{flex:1 1 auto;min-width:0}
   .tips-banner .tb-arw{flex:0 0 auto;color:var(--amber-deep);font-weight:700}
 
+  footer{margin-top:26px;padding:22px 0 18px;border-top:1px solid var(--line)}
+  .foot-brand{font-family:"Do Hyeon","Pretendard",sans-serif;font-size:17px}
+  .foot-meta{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.75;word-break:keep-all}
+  .foot-meta b{font-weight:600;color:var(--ink)}
+  .foot-phone{margin-top:10px;font-size:13.5px;font-weight:700}
+  .foot-phone a{text-decoration:none;color:var(--amber-deep)}
+
+  /* fixed CTA bar */
+  .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(9,17,28,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .cta-bar-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .cta-bar .btn{padding:14px 12px;font-size:15px;border-radius:13px}
+  .cta-bar .btn-ghost{background:rgba(255,255,255,.08)}
+
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);background:#12253c;color:#eef4fb;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .toast[hidden]{display:none}
+  .toast b{color:#ffd18a;font-weight:700;user-select:all;-webkit-user-select:all}
+
   /* ---------- responsive ---------- */
   @media (min-width:600px){
-    .apply{padding:28px 26px 24px}
-    .apply-actions .btn-amber{flex-basis:auto}
-    .apply-row{grid-template-columns:.85fr 1.15fr}
+    .apply{padding:22px 22px 18px}
+    .apply-row{grid-template-columns:.8fr 1.2fr}
+    .hero-cta .btn{font-size:15px;padding:15px 12px}
   }
   @media (min-width:760px){
-    .zone-row{grid-template-columns:200px 1fr;align-items:center;gap:20px;padding:17px 0}
-    .svc-grid{grid-template-columns:1fr 1fr;gap:18px}
-    .rev-grid{grid-template-columns:1fr 1fr;gap:16px}
-    .trust-grid{grid-template-columns:repeat(3,1fr)}
-    .steps{grid-template-columns:repeat(3,1fr)}
-    .quick-nav{margin-top:30px}
-    .gal-grid{grid-template-columns:repeat(4,1fr);gap:14px}
-    .gal figcaption{font-size:12.5px;padding:11px 13px 13px}
-    .tips-banner{font-size:14px;padding:14px 20px}
-    .section{padding:72px 0}
-    .band{padding:46px 36px}
     .wrap{padding:0 28px}
+    .sec{padding:42px 0 0}
+    .hero-inner{padding-top:30px}
+    h1{font-size:clamp(36px,4.4vw,48px)}
+    .trust{grid-template-columns:repeat(4,1fr)}
+    .hero-cta{max-width:460px}
+    .steps{grid-template-columns:repeat(6,1fr);gap:10px}
+    .step svg{width:26px;height:26px}
+    .cost-chips{grid-template-columns:repeat(4,1fr)}
+    .gal-sec .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow:visible;margin:14px 0 0;padding:0}
+    .shot{flex:none;max-width:none;width:100%}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .rev-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .trust-grid{grid-template-columns:repeat(3,1fr)}
+    .more-list{gap:10px}
+    .acc-body{padding:0 18px 18px}
+    .acc > summary{padding:14px 16px;font-size:15px}
   }
   @media (min-width:900px){
-    .facility{grid-template-columns:.92fr 1.08fr;gap:30px;align-items:center}
-    .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:38px;padding-top:34px}
-    .hero-art{display:block}
-    h1{font-size:clamp(31px,3.4vw,42px)}
-    h2{font-size:clamp(28px,3.1vw,38px)}
+    .hero-inner{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding-top:34px}
+    .hero-copy h1{margin-top:12px}
+    .trust{grid-template-columns:1fr 1fr;margin-top:0}
+    .hero-cta{max-width:none}
+    h1{font-size:clamp(40px,4.4vw,54px)}
   }
   @media (min-width:1024px){
-    .hero{padding-bottom:72px}
-    .zone-panel{padding:34px 30px 30px}
-    .svc{padding:28px 26px}
+    .cost{padding:24px 24px 20px}
+    .apply{padding:26px 26px 22px}
   }
   @media (max-width:374px){
     .head-call .num{display:none}
     .head-call{padding:10px}
-    .cta-bar{padding-left:10px;padding-right:10px}
-    .cta-bar .btn{padding:13px 8px;font-size:14px}
     .brand-txt small{display:none}
-    .hero .cta-row .btn{font-size:14.5px;padding:14px 14px}
+    .hero-inner{padding-top:18px}
+    .hero-cta .btn{font-size:13px;padding:14px 4px}
+    .tc{padding:10px 9px;gap:7px}
+    .tc-ico{width:28px;height:28px;flex-basis:28px}
+    .tc-txt b{font-size:12.5px}
+    .tc-txt span{font-size:10px}
+    .cost-chips span{font-size:11px;padding:8px 6px 8px 7px}
+    .step b{font-size:12.5px}
   }
-
-  /* ---------- at a glance: 후기·신뢰 배지 / 추가비용 약속 / 진행 과정 ---------- */
-  .proof-badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
-  .pbadge{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:14px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-  .pbadge .pb-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-deep);margin-bottom:5px}
-  .pbadge .pb-ico svg{width:16px;height:16px}
-  .pbadge .pb-src{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--amber-deep)}
-  .pbadge .pb-num{font-family:"JetBrains Mono","Pretendard",monospace;font-size:26px;font-weight:700;line-height:1.08;letter-spacing:-0.03em;color:var(--ink)}
-  .pbadge .pb-num small{font-size:13px;font-weight:700;margin-left:1px}
-  .pbadge b{font-size:14.5px;line-height:1.35;letter-spacing:-0.01em;color:var(--ink);word-break:keep-all}
-  .pbadge span{font-size:12.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
-  .proof-note{margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
-
-  .cost-box{position:relative;overflow:hidden;margin-top:22px;border-radius:22px;padding:22px 20px 20px;background:radial-gradient(420px 220px at 100% 0%,rgba(242,160,26,.24),transparent 70%),linear-gradient(165deg,#0c1a2c,#16293f 60%,#0f2036);color:#e9f0f8;box-shadow:0 18px 40px rgba(10,22,38,.28)}
-  .cost-kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffc46a}
-  .cost-promise{margin-top:8px;font-family:"Do Hyeon","Pretendard",sans-serif;font-size:clamp(22px,5.8vw,30px);line-height:1.28;color:#fff;word-break:keep-all;letter-spacing:-0.005em}
-  .cost-promise em{font-style:normal;color:#ffce7a}
-  .cost-excl{margin-top:16px;padding:14px 14px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-  .cost-excl-title{font-size:13px;line-height:1.55;color:#cfdbe8;word-break:keep-all}
-  .cost-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:13.5px;line-height:1.5;color:#e6eef7}
-  .cost-list li{display:flex;gap:8px;word-break:keep-all}
-  .cost-list li::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:var(--amber-hi);margin-top:8px}
-
-  .subhead{margin:30px 0 0;display:flex;align-items:baseline;gap:8px;font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;font-size:21px;letter-spacing:-0.01em}
-  .subhead span{font-family:"JetBrains Mono","Pretendard",monospace;font-size:11.5px;font-weight:700;color:var(--amber-deep);letter-spacing:.04em}
-  .steps.steps-6{grid-template-columns:1fr;gap:12px;margin-top:16px}
-  .steps-6 .step{padding:16px 18px}
-  .steps-6 .step p{margin-top:5px}
-  .steps-6 .step-no{font-size:12px}
-
-  .calc-cta{display:flex;align-items:center;gap:12px;margin-top:20px;padding:16px 17px;border-radius:16px;text-decoration:none;background:linear-gradient(180deg,#ffc95e,#f2a01a);color:#1b1305;box-shadow:0 12px 26px rgba(242,160,26,.28)}
-  .calc-cta .cc-txt{flex:1 1 auto;min-width:0}
-  .calc-cta strong{display:block;font-size:15.5px;line-height:1.3;letter-spacing:-0.01em;word-break:keep-all}
-  .calc-cta small{display:block;margin-top:3px;font-size:12px;line-height:1.4;opacity:.8;word-break:keep-all}
-  .calc-cta .cc-arw{flex:0 0 auto;font-size:18px;font-weight:800}
-
-  .facts{margin-top:22px;padding:18px 18px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-  .facts h3{font-size:16px}
-  .facts dl{margin:12px 0 0}
-  .facts .fact{padding:10px 0;border-top:1px dashed var(--line)}
-  .facts dt{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--amber-deep)}
-  .facts dd{margin:3px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
-
-  /* ---------- FAQ ---------- */
-  .faq-list{display:grid;gap:10px;margin-top:24px}
-  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-  .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:16px 16px;font-size:15px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;word-break:keep-all}
-  .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
-  .faq-q{flex:0 0 auto;font-family:"JetBrains Mono","Pretendard",monospace;font-size:11.5px;font-weight:700;color:#1b1305;background:linear-gradient(180deg,#ffc95e,#f2a01a);border-radius:7px;padding:3px 7px;margin-top:1px}
-  .faq-item summary .faq-t{flex:1 1 auto;min-width:0}
-  .faq-item summary .faq-ic{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--amber-deep);transition:transform .15s ease}
-  .faq-item[open] summary .faq-ic{transform:rotate(45deg)}
-  .faq-a{padding:0 16px 16px 16px;font-size:14px;line-height:1.72;color:var(--muted);word-break:keep-all}
-  .faq-a b{color:var(--ink);font-weight:700}
-  .faq-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
-
-  /* apply 안 계산기 링크 */
-  .apply-calc{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#ffd18a;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;word-break:keep-all}
-  .apply-calc .arw{flex:0 0 auto;font-weight:800}
-
-  @media (max-width:599px){
-    .hero-grid{padding-top:16px}
-    .lede{margin-top:12px}
-    .cta-row{margin-top:16px}
-    .trust{margin-top:14px;gap:6px}
-    .trust li{padding:6px 10px;font-size:12px}
-    .hero-jump{margin-top:10px}
-    .hero-jump a{padding:11px 8px}
-    .hero{padding-bottom:40px}
-  }
-  @media (max-width:374px){
-    .hero-grid{padding-top:12px}
-    .cta-row{margin-top:12px}
-    .trust li{padding:6px 8px;font-size:11.5px}
-    .hero-jump a{font-size:13px}
-  }
-  @media (min-width:600px){
-    .steps.steps-6{grid-template-columns:1fr 1fr}
-  }
-  @media (min-width:760px){
-    .proof-badges{grid-template-columns:repeat(4,1fr);gap:12px}
-    .steps.steps-6{grid-template-columns:repeat(3,1fr)}
-    .cost-box{padding:28px 28px 24px}
-    .facts{padding:22px 24px 10px}
-  }
-
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
@@ -892,196 +636,216 @@
     </a>
   </div>
 
-  <div class="wrap hero-grid">
+  <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span>보관이사 · 포장이사 · 생활가전 청소</p>
-      <h1>
-        <span class="line">고양·파주·김포 <em>포장이사</em></span>
-        <span class="line">수도권 서부 11개 지역 <em>보관이사</em></span>
-      </h1>
-      <p class="lede">
-        인테리어·리모델링 공사로 집을 비워야 할 때, 이사 날짜와 입주 날짜가 어긋날 때.
-        짐은 안전하게 보관하고, 새 집에는 맞는 날에 들여놓습니다.
-        직영 실내 보관창고는 항온항습·캡스 24시간 경비·세스코 해충·살균 시스템으로 관리합니다.
-        이사 날 세탁기·에어컨 분해청소와 에어컨 이전설치까지 함께 예약하실 수 있습니다.
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>고양·파주·김포 포장이사 · 수도권 서부 11개 지역 보관이사</p>
+    <h1>견적 후 계약 시<br><em>추가비용 없음</em></h1>
+    <p class="hero-note">※ 현장 작업 변경 시 제외</p>
+    </div>
+
+    <div class="hero-side">
+    <div class="trust" role="list" aria-label="신뢰 카드">
+      <div class="tc" role="listitem">
+        <span class="tc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span class="tc-txt"><b>배상책임보험</b><span>이사화물·적재물</span></span>
+      </div>
+      <div class="tc" role="listitem">
+        <span class="tc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22v-8h6v8"/></svg>
+        </span>
+        <span class="tc-txt"><b>실내 보관창고</b><span>항온항습·캡스·세스코</span></span>
+      </div>
+      <div class="tc" role="listitem">
+        <span class="tc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </span>
+        <span class="tc-txt"><b>다이사 4.8</b><span>실제 후기 105건</span></span>
+      </div>
+      <div class="tc" role="listitem">
+        <span class="tc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+        </span>
+        <span class="tc-txt"><b>미소 4.57</b><span>실제 후기 46건</span></span>
+      </div>
+    </div>
+    <p class="hero-foot">플랫폼 평점 2027년 1월 기준</p>
+
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="https://a01046502424-blip.github.io/moving-estimate/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M8 6.5h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>
+        간편 견적 계산기
+      </a>
+      <a class="btn btn-ghost" href="#gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        창고·작업 사진
+      </a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <h2>진행 과정</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-no" aria-hidden="true">01</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+        <b>문의</b>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">02</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg>
+        <b>견적</b>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">03</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        <b>계약</b>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">04</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <b>전일안내</b>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">05</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="14" height="12" rx="1.5"/><path d="M15 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/></svg>
+        <b>당일작업</b>
+      </li>
+      <li class="step">
+        <span class="step-no" aria-hidden="true">06</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01 9 11.01"/></svg>
+        <b>완료</b>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <div class="cost">
+      <div class="cost-ok">
+        <span class="co-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <span>
+          <small>추가비용 약속</small>
+          <b>계약 후 추가비용 없음</b>
+        </span>
+      </div>
+      <p class="cost-sub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        현장 조건이 달라지면, 작업 전 사전 안내
       </p>
-      <div class="cta-row">
-        <a class="btn btn-amber" href="tel:01046502424">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span class="num">전화 상담 010-4650-2424</span>
-        </a>
-        <a class="btn btn-ghost" href="sms:01046502424">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          문자로 견적 문의
-        </a>
+      <div class="cost-chips">
+        <span>짐량·차량 변경</span>
+        <span>사다리차·엘리베이터</span>
+        <span>경유·대기</span>
+        <span>미고지 대형/폐기물</span>
       </div>
-      <ul class="trust" aria-label="신뢰 배지">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          배상책임보험 가입
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          미소·다이사 실제 후기
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          항온항습·캡스·세스코 실내보관
-        </li>
-      </ul>
-      <div class="hero-jump" aria-label="빠른 이동">
-        <a href="#facility">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          창고·작업 사진
-        </a>
-        <a href="#faq">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17h.01"/></svg>
-          추가비용·FAQ
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-art">
-      <svg viewBox="0 0 380 220" role="img" aria-label="짐을 실은 마블익스프레스 이사 차량 일러스트">
-        <!-- speed lines -->
-        <g stroke="#f2a01a" stroke-width="3" stroke-linecap="round" opacity=".5">
-          <path d="M10 108h24"/>
-          <path d="M18 124h26"/>
-          <path d="M10 140h18"/>
-        </g>
-        <!-- cargo body -->
-        <rect x="48" y="78" width="180" height="86" rx="12" fill="rgba(255,255,255,.045)" stroke="#dbe6f2" stroke-width="2.6"/>
-        <!-- boxes inside -->
-        <g stroke="#f2a01a" stroke-width="2.4" fill="rgba(242,160,26,.12)" stroke-linejoin="round">
-          <rect x="72" y="96" width="40" height="34" rx="4"/>
-          <rect x="122" y="104" width="30" height="26" rx="4"/>
-        </g>
-        <path d="M92 96v34" stroke="#f2a01a" stroke-width="1.8" stroke-dasharray="4 4" opacity=".85"/>
-        <!-- cab -->
-        <path d="M228 164V100q0-8 8-8h24l30 40q4 6 4 14v18z" fill="rgba(255,255,255,.06)" stroke="#dbe6f2" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M246 104h12l20 26h-32z" fill="rgba(160,200,240,.32)"/>
-        <!-- ground -->
-        <path d="M16 178h344" stroke="#2c4566" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- wheels -->
-        <g>
-          <circle cx="100" cy="164" r="16" fill="#0b1829" stroke="#dbe6f2" stroke-width="3"/>
-          <circle cx="100" cy="164" r="6.5" fill="#f2a01a"/>
-          <circle cx="262" cy="164" r="16" fill="#0b1829" stroke="#dbe6f2" stroke-width="3"/>
-          <circle cx="262" cy="164" r="6.5" fill="#f2a01a"/>
-        </g>
-      </svg>
     </div>
   </div>
-
 </section>
 
-<section class="section tight" id="proof">
+<section class="sec gal-sec" id="gallery">
   <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>AT A GLANCE</p>
-    <h2>후기 · 진행 과정 · 추가비용,<br>한눈에 확인하세요</h2>
-    <p class="sub">문의 전에 가장 궁금한 세 가지를 한 페이지에 모았습니다. 실제 플랫폼 평가와 진행 순서, 추가비용 기준을 먼저 확인해 보세요.</p>
-
-    <div class="proof-badges" role="list" aria-label="실제 후기와 신뢰 배지">
-      <div class="pbadge" role="listitem">
-        <span class="pb-src">다이사</span>
-        <strong class="pb-num">4.8<small>점</small></strong>
-        <span>실제 후기 105건</span>
-      </div>
-      <div class="pbadge" role="listitem">
-        <span class="pb-src">미소</span>
-        <strong class="pb-num">4.57<small>점</small></strong>
-        <span>실제 후기 46건</span>
-      </div>
-      <div class="pbadge" role="listitem">
-        <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <b>배상책임보험 가입</b>
-        <span>이사화물·적재물 배상책임보험</span>
-      </div>
-      <div class="pbadge" role="listitem">
-        <span class="pb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22v-8h6v8"/></svg></span>
-        <b>항온항습·캡스·세스코</b>
-        <span>직영 실내 보관창고 3중 관리</span>
-      </div>
+    <h2>보관 창고 · 작업 사진</h2>
+    <div class="strip" aria-label="보관 창고와 실제 작업 사진 (옆으로 넘겨 보기)">
+      <figure class="shot">
+        <img src="storage-facility.jpg" alt="마블익스프레스 직영 보관 창고 외관, 실내 보관 랙, 전용 컨테이너, 사다리차" loading="lazy" width="1200" height="1200" decoding="async">
+        <figcaption>직영 보관창고 · 전용 장비</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="finish-kitchen-drawer.jpg" alt="아일랜드 하부 서랍에 수저와 그릇을 칸별로 정리한 주방" loading="lazy" width="1000" height="1000" decoding="async">
+        <figcaption>아일랜드 그릇·수저 정리</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="finish-dressroom.jpg" alt="드레스룸 스타일러 옆으로 의류를 옷걸이에 줄 맞춰 정돈한 모습" loading="lazy" width="1000" height="1000" decoding="async">
+        <figcaption>드레스룸·스타일러 정돈</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="finish-kitchen-cabinet.jpg" alt="주방 상부장과 하부장에 그릇과 냄비를 종류별로 분류해 넣은 모습" loading="lazy" width="1000" height="1000" decoding="async">
+        <figcaption>주방 수납장 분류 정리</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="finish-livingroom.jpg" alt="거실 벽면에 벽걸이 TV를 설치하고 바닥까지 마감한 모습" loading="lazy" width="1000" height="1000" decoding="async">
+        <figcaption>거실 설치·바닥 마감</figcaption>
+      </figure>
     </div>
-    <p class="proof-note">플랫폼 평점은 2027년 1월 기준 공개된 실제 이용 고객 평가입니다.</p>
+  </div>
+</section>
 
-    <div class="cost-box" id="cost">
-      <p class="cost-kicker">추가비용 약속</p>
-      <p class="cost-promise">견적 확인 후 계약 진행 시 <em>추가비용 없음</em></p>
-      <div class="cost-excl">
-        <p class="cost-excl-title">아래처럼 현장 조건이 달라지는 경우에만, 작업 전에 미리 안내드리고 별도 협의합니다.</p>
-        <ul class="cost-list">
-          <li>사전 견적과 다른 짐량·차량 변경</li>
-          <li>엘리베이터 사용 불가·사다리차 추가 투입</li>
-          <li>추가 경유지·작업 대기시간 발생</li>
-          <li>미고지 대형 가전·폐기물 처리</li>
+<section class="sec" id="apply-sec">
+  <div class="wrap">
+    <div class="apply" id="apply">
+      <h2 class="apply-title">원스탑 간편 접수</h2>
+      <p class="apply-sub">고르시면 보낼 문자를 만들어 드립니다.</p>
+
+      <form class="apply-form" id="applyForm" novalidate>
+        <fieldset class="field">
+          <legend class="field-label">서비스</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="svc" value="이사+가전 패키지" checked><span>이사+가전</span></label>
+            <label class="chip"><input type="radio" name="svc" value="에어컨 이전설치"><span>에어컨 이전</span></label>
+            <label class="chip"><input type="radio" name="svc" value="가전 분해청소"><span>가전청소</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-label">지역</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="area" value="고양시" checked><span>고양</span></label>
+            <label class="chip"><input type="radio" name="area" value="파주시"><span>파주</span></label>
+            <label class="chip"><input type="radio" name="area" value="김포시"><span>김포</span></label>
+            <label class="chip"><input type="radio" name="area" value="기타 지역"><span>기타</span></label>
+          </div>
+        </fieldset>
+
+        <div class="apply-row">
+          <div class="field">
+            <label class="field-label" for="applyDate">희망 날짜</label>
+            <input class="apply-input" type="date" id="applyDate" name="date">
+          </div>
+          <div class="field">
+            <label class="field-label" for="applyMemo">메모</label>
+            <textarea class="apply-input" id="applyMemo" name="memo" rows="1" maxlength="140" placeholder="예) 24평 · 세탁기 1대 · 벽걸이 에어컨 2대"></textarea>
+          </div>
+        </div>
+
+        <p class="apply-preview" id="applyPreview" aria-live="polite"></p>
+
+        <div class="apply-actions">
+          <a class="btn btn-amber" id="applySms" href="sms:01046502424">문자로 접수하기</a>
+          <button class="btn btn-ghost" id="applyCopy" type="button">내용 복사</button>
+        </div>
+        <p class="apply-note">문자 앱이 안 열리면 ‘내용 복사’ 후 붙여넣어 보내주세요.</p>
+      </form>
+
+      <details class="mini">
+        <summary>문자에 적을 내용 보기</summary>
+        <ul>
+          <li>이사 날짜 (또는 공사 기간)</li>
+          <li>출발지 · 도착지 지역</li>
+          <li>평수 또는 짐 규모</li>
+          <li>엘리베이터 유무</li>
+          <li>보관이사라면 필요한 보관 기간</li>
+          <li>가전청소·에어컨 이전설치만 문의하실 때는 기종과 대수</li>
         </ul>
-      </div>
-    </div>
-
-    <div id="process">
-      <h3 class="subhead">진행 과정 <span>6 STEPS</span></h3>
-      <ol class="steps steps-6">
-        <li class="step">
-          <div class="step-top"><span class="step-no" aria-hidden="true">01</span><h3>상담·견적 문의</h3></div>
-          <p>전화·문자로 이사 날짜, 출발·도착 지역, 평수나 짐 규모를 알려주세요.</p>
-        </li>
-        <li class="step">
-          <div class="step-top"><span class="step-no" aria-hidden="true">02</span><h3>방문·비대면 견적 확인</h3></div>
-          <p>방문 또는 사진·영상 비대면으로 물량과 동선을 확인해 항목별 견적을 안내합니다.</p>
-        </li>
-        <li class="step">
-          <div class="step-top"><span class="step-no" aria-hidden="true">03</span><h3>계약 확정</h3></div>
-          <p>견적 내용과 일정을 확인하신 뒤 계약을 확정합니다.</p>
-        </li>
-        <li class="step">
-          <div class="step-top"><span class="step-no" aria-hidden="true">04</span><h3>전일 사전 확인 연락</h3></div>
-          <p>이사 전일, 일정과 준비 사항을 미리 연락드립니다.</p>
-        </li>
-        <li class="step">
-          <div class="step-top"><span class="step-no" aria-hidden="true">05</span><h3>당일 포장·운송 (또는 실내보관)</h3></div>
-          <p>약속한 날 방문해 포장하고, 새 집으로 운송하거나 직영 실내 보관창고에 보관합니다.</p>
-        </li>
-        <li class="step">
-          <div class="step-top"><span class="step-no" aria-hidden="true">06</span><h3>정리·결제 완료</h3></div>
-          <p>새 집 정리까지 마무리하고, 계좌이체·카드 결제·현금영수증 발행 중 편한 방법으로 결제합니다.</p>
-        </li>
-      </ol>
-    </div>
-
-    <a class="calc-cta" href="https://a01046502424-blip.github.io/moving-estimate/">
-      <span class="cc-txt">
-        <strong>평수·짐 규모로 예상 견적 먼저 계산해 보기</strong>
-        <small>이사 견적 계산기 — 20평 이상 가정이사·보관이사는 마블 직영 번호로 연결됩니다.</small>
-      </span>
-      <span class="cc-arw" aria-hidden="true">→</span>
-    </a>
-
-    <div class="facts" aria-label="마블익스프레스 신뢰 요약">
-      <h3>마블익스프레스 신뢰 요약</h3>
-      <dl>
-        <div class="fact"><dt>허가 · 시설</dt><dd>화물자동차운송주선사업 허가 업체(사업자등록번호 141-05-98168) · 직영 실내 보관창고 운영</dd></div>
-        <div class="fact"><dt>보험 · 보상</dt><dd>이사화물 배상책임보험 · 적재물 배상책임보험 가입 / 이사 후 파손·하자 확인 시 현장 팀장 직통 A/S 상담</dd></div>
-        <div class="fact"><dt>플랫폼 실제 평가</dt><dd>다이사 평점 4.8점(후기 105건) · 미소 평점 4.57점(후기 46건) — 2027년 1월 기준</dd></div>
-        <div class="fact"><dt>서비스 지역</dt><dd>포장이사: 고양시·파주시·김포시 3개 지역 / 보관이사: 고양시·파주시·김포시, 서울 강서구·양천구·영등포구·은평구·마포구·서대문구, 부천시, 인천 서구 11개 지역</dd></div>
-        <div class="fact"><dt>상담 · 예약</dt><dd>010-4650-2424 (전화·문자) · 경기도 고양시 일산동구 고봉로770번길 225-2 (성석동)</dd></div>
-      </dl>
+      </details>
     </div>
   </div>
 </section>
 
-<section class="section tight" id="faq">
+<section class="sec" id="faq">
   <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>FAQ</p>
-    <h2>추가비용·보관·결제,<br>자주 묻는 질문</h2>
-    <p class="sub">견적 전에 가장 많이 확인하시는 내용을 순서대로 정리했습니다. 질문을 누르면 답이 펼쳐집니다.</p>
+    <h2>추가비용·보관·결제, 자주 묻는 질문</h2>
+    <p class="lead">탭하면 답이 열립니다.</p>
 
     <div class="faq-list">
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary>
           <span class="faq-q">Q1</span>
           <span class="faq-t">추가 비용은 언제 발생하나요?</span>
@@ -1134,486 +898,323 @@
   </div>
 </section>
 
-<section class="section" id="service">
+<section class="sec" id="more">
   <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>SERVICE</p>
-    <h2>보관이사와 포장이사,<br>상황에 맞는 쪽으로</h2>
-    <p class="sub">이사 날짜와 입주 날짜가 같으면 포장이사, 공사나 일정 때문에 비는 기간이 있으면 보관이사입니다. 두 가지 모두 같은 팀이 진행합니다.</p>
+    <h2>상세 안내</h2>
+    <div class="more-list">
 
-    <div class="svc-grid">
-      <article class="svc" style="--accent:#f2a01a">
-        <div class="svc-head">
-          <span class="svc-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
-              <path d="M9 22v-8h6v8"/>
-            </svg>
-          </span>
-          <h3>보관이사</h3>
-        </div>
-        <p class="desc">인테리어·리모델링 공사, 이사 날짜와 입주 날짜가 다른 경우. 짐을 먼저 보관하고 원하는 날 새 집으로 옮깁니다.</p>
-        <ul>
-          <li>공사 일정에 맞춰 먼저 빼고, 입주일에 맞춰 들여놓기</li>
-          <li>보관 기간은 일정에 맞춰 상담 후 결정</li>
-          <li>항온항습·캡스 24시간 경비·세스코 해충·살균 시스템을 갖춘 실내 보관창고</li>
-          <li>경기 북서부 3개 시 · 서울 서부 6개 구 · 인천 서구 · 부천시 (총 11개 지역)</li>
-        </ul>
-        <p class="svc-note">이사 날짜가 아직 안 정해졌어도, 대략적인 공사 기간만 알려주시면 견적을 낼 수 있습니다.</p>
-      </article>
-
-      <article class="svc" style="--accent:#3f6b9c">
-        <div class="svc-head">
-          <span class="svc-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/>
-            </svg>
-          </span>
-          <h3>포장이사</h3>
-        </div>
-        <p class="desc">포장재 준비부터 포장, 운반, 도착 후 정리까지 한 번에. 고양·파주·김포에서 집중적으로 진행합니다.</p>
-        <ul>
-          <li>포장재 준비부터 포장·운반·정리까지</li>
-          <li>주방·유리·귀중품은 따로 표시해 포장</li>
-          <li>고양시 · 파주시 · 김포시</li>
-        </ul>
-        <p class="svc-note">평수와 짐 양만 알려주시면 포장이사 기준으로 견적을 안내해 드립니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section tight" id="addon">
-  <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>ADD-ON</p>
-    <h2>생활가전 분해청소 ·<br>에어컨 이전설치</h2>
-    <p class="sub">이사 날 한 번에 예약하셔도 되고, 청소나 에어컨 이전설치만 따로 문의하셔도 됩니다. 마블익스프레스가 함께 일해 온 제휴 전문팀이 방문해, 이사와 가전을 따로 알아보실 필요 없이 원스탑으로 견적과 일정을 안내합니다.</p>
-
-    <div class="svc-grid">
-      <article class="svc" style="--accent:#f2a01a">
-        <div class="svc-head">
-          <span class="svc-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="4"/>
-              <circle cx="12" cy="13.5" r="4"/>
-              <path d="M7 7h.01M11 7h.01"/>
-            </svg>
-          </span>
-          <h3>생활가전 분해청소</h3>
-        </div>
-        <p class="desc">세탁기·에어컨·건조기처럼 분해해서 씻어야 하는 가전을 전문 장비로 분해·세척·건조합니다. 이사 전 짐을 빼는 날, 새집 입주 전에 맞춰 진행할 수 있습니다.</p>
-        <ul>
-          <li>드럼·통돌이 세탁기, 건조기 분해 세척</li>
-          <li>벽걸이·스탠드 에어컨 분해 청소</li>
-          <li>이사 날 함께 진행 / 청소만 단독 진행</li>
-          <li>고양시·파주시·김포시 세탁기·에어컨 분해청소</li>
-        </ul>
-        <p class="svc-note">기종과 대수만 알려주시면 방문 가능한 날짜와 견적을 함께 안내해 드립니다.</p>
-      </article>
-
-      <article class="svc" style="--accent:#3f6b9c">
-        <div class="svc-head">
-          <span class="svc-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2.5" y="4" width="19" height="8" rx="2.5"/>
-              <path d="M2.5 8.4h19"/>
-              <path d="M6.6 16.4c1.2 1.1 2.4 1.1 3.6 0s2.4-1.1 3.6 0 2.4 1.1 3.6 0"/>
-            </svg>
-          </span>
-          <h3>에어컨 이전설치</h3>
-        </div>
-        <p class="desc">이사할 때 에어컨을 떼어 새집에 다시 설치합니다. 벽걸이·스탠드·투인원·시스템에어컨까지 기종에 맞는 팀이 방문합니다.</p>
-        <ul>
-          <li>벽걸이 · 스탠드 · 투인원 · 시스템에어컨</li>
-          <li>철거부터 새집 재설치까지 한 번에</li>
-          <li>이사 날짜에 맞춘 일정 조율</li>
-          <li>고양시·파주시·김포시 에어컨 이전설치 (수도권 서부 협의)</li>
-        </ul>
-        <p class="svc-note">기종과 실외기 위치, 배관 길이를 알려주시면 견적이 더 정확해집니다.</p>
-      </article>
-    </div>
-
-    <div class="apply" id="apply">
-      <p class="apply-kicker">ONE-STOP</p>
-      <h3 class="apply-title">원스탑 간편 접수</h3>
-      <p class="apply-sub">서비스와 지역, 날짜만 고르시면 보낼 문자를 바로 만들어 드립니다. 문자 앱에서 그대로 보내주세요. 고양·파주·김포 외 지역은 ‘기타’를 고르시면 됩니다.</p>
-
-      <form class="apply-form" id="applyForm" novalidate>
-        <fieldset class="field">
-          <legend class="field-label">서비스 구분</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="svc" value="이사+가전 패키지" checked><span>이사+가전 패키지</span></label>
-            <label class="chip"><input type="radio" name="svc" value="에어컨 이전설치"><span>에어컨 이전설치</span></label>
-            <label class="chip"><input type="radio" name="svc" value="가전 분해청소"><span>가전 분해청소</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="field">
-          <legend class="field-label">지역</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="area" value="고양시" checked><span>고양</span></label>
-            <label class="chip"><input type="radio" name="area" value="파주시"><span>파주</span></label>
-            <label class="chip"><input type="radio" name="area" value="김포시"><span>김포</span></label>
-            <label class="chip"><input type="radio" name="area" value="기타 지역"><span>기타</span></label>
-          </div>
-        </fieldset>
-
-        <div class="apply-row">
-          <div class="field">
-            <label class="field-label" for="applyDate">희망 날짜</label>
-            <input class="apply-input" type="date" id="applyDate" name="date">
-          </div>
-          <div class="field">
-            <label class="field-label" for="applyMemo">간단 메모</label>
-            <textarea class="apply-input" id="applyMemo" name="memo" rows="2" maxlength="140" placeholder="예) 24평 아파트, 드럼세탁기 1대 · 벽걸이 에어컨 2대"></textarea>
+      <details class="acc" id="service">
+        <summary>
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg></span>
+          <span class="acc-t">보관이사 · 포장이사 안내</span>
+          <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="acc-body">
+          <h3 class="acc-h">보관이사와 포장이사, 상황에 맞는 쪽으로</h3>
+          <p class="acc-lead">이사 날짜와 입주 날짜가 같으면 포장이사, 공사나 일정 때문에 비는 기간이 있으면 보관이사입니다. 두 가지 모두 같은 팀이 진행합니다.</p>
+          <div class="svc-grid">
+            <article class="svc" style="--accent:#f2a01a">
+              <div class="svc-head">
+                <span class="svc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22v-8h6v8"/></svg>
+                </span>
+                <h3>보관이사</h3>
+              </div>
+              <p class="desc">인테리어·리모델링 공사, 이사 날짜와 입주 날짜가 다른 경우. 짐을 먼저 보관하고 원하는 날 새 집으로 옮깁니다.</p>
+              <ul>
+                <li>공사 일정에 맞춰 먼저 빼고, 입주일에 맞춰 들여놓기</li>
+                <li>보관 기간은 일정에 맞춰 상담 후 결정</li>
+                <li>항온항습·캡스 24시간 경비·세스코 해충·살균 시스템을 갖춘 실내 보관창고</li>
+                <li>경기 북서부 3개 시 · 서울 서부 6개 구 · 인천 서구 · 부천시 (총 11개 지역)</li>
+              </ul>
+              <p class="svc-note">이사 날짜가 아직 안 정해졌어도, 대략적인 공사 기간만 알려주시면 견적을 낼 수 있습니다.</p>
+            </article>
+            <article class="svc" style="--accent:#3f6b9c">
+              <div class="svc-head">
+                <span class="svc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+                </span>
+                <h3>포장이사</h3>
+              </div>
+              <p class="desc">포장재 준비부터 포장, 운반, 도착 후 정리까지 한 번에. 고양·파주·김포에서 집중적으로 진행합니다.</p>
+              <ul>
+                <li>포장재 준비부터 포장·운반·정리까지</li>
+                <li>주방·유리·귀중품은 따로 표시해 포장</li>
+                <li>고양시 · 파주시 · 김포시</li>
+              </ul>
+              <p class="svc-note">평수와 짐 양만 알려주시면 포장이사 기준으로 견적을 안내해 드립니다.</p>
+            </article>
           </div>
         </div>
+      </details>
 
-        <p class="apply-preview" id="applyPreview" aria-live="polite"></p>
-
-        <div class="apply-actions">
-          <a class="btn btn-amber" id="applySms" href="sms:01046502424">문자로 접수하기</a>
-          <a class="btn btn-ghost" href="tel:01046502424">전화 010-4650-2424</a>
-          <button class="btn btn-ghost" id="applyCopy" type="button">문자 내용 복사</button>
-        </div>
-        <p class="apply-note">문자 앱이 열리지 않는 화면(미니앱 등)에서는 ‘문자 내용 복사’를 누른 뒤 문자 앱에 붙여넣어 보내주세요.</p>
-      </form>
-      <a class="apply-calc" href="https://a01046502424-blip.github.io/moving-estimate/">
-        <span>평수·짐 규모만 알면 예상 비용을 먼저 계산해 볼 수 있어요 — 이사 견적 계산기</span>
-        <span class="arw" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section tight" id="facility">
-  <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>FACILITY</p>
-    <h2>직영 보관시설 · 전용 장비</h2>
-    <p class="sub">짐을 어디에 두는지 보이면 더 안심되십니다. 항온항습·캡스 24시간 경비·세스코 해충·살균 시스템을 갖춘 실내 보관창고와 전용 장비를 직접 운영합니다.</p>
-
-    <figure class="facility">
-      <div class="facility-shot">
-        <img src="storage-facility.jpg" alt="마블익스프레스 직영 보관 창고 외관, 실내 보관 랙, 전용 컨테이너, 사다리차" loading="lazy" width="1200" height="1200" decoding="async">
-      </div>
-      <div class="facility-side">
-        <div class="facility-sys">
-          <p class="facility-sys-kicker">STORAGE CONTROL</p>
-          <p class="facility-sys-title">보관실내창고 <em>3중 관리 시스템</em></p>
-          <ul class="facility-sys-list">
-            <li>
-              <span class="si" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V4a2 2 0 1 0-4 0v10.76a4.5 4.5 0 1 0 4 0z"/><path d="M12 9v6"/></svg>
-              </span>
-              <span class="st"><b>항온항습 시스템</b><span>온도와 습도를 일정하게 유지해 곰팡이·변형을 줄입니다.</span></span>
-            </li>
-            <li>
-              <span class="si" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8z"/></svg>
-              </span>
-              <span class="st"><b>캡스 24시간 경비 시스템</b><span>출입과 침입을 24시간 감시합니다.</span></span>
-            </li>
-            <li>
-              <span class="si" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg>
-              </span>
-              <span class="st"><b>세스코 해충·살균 시스템</b><span>정기 방제와 살균으로 해충·세균을 관리합니다.</span></span>
-            </li>
-          </ul>
-        </div>
-        <ul class="facility-caps">
-          <li><b>실내 랙 보관 창고</b><span>짐을 바닥에 두지 않고 랙에 올려 보관합니다.</span></li>
-          <li><b>전용 컨테이너 보관</b><span>보관 기간이 긴 짐은 컨테이너 단위로 나눠 둡니다.</span></li>
-          <li><b>사다리차 직접 운용</b><span>사다리차가 필요한 현장도 자체 장비로 진행합니다.</span></li>
-        </ul>
-        <p class="facility-note">사진은 실제 운영 중인 보관 창고와 장비입니다.</p>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<section class="section tight" id="gallery">
-  <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>RESULT</p>
-    <h2>실제 작업 마무리</h2>
-    <p class="sub">이사와 포장을 마친 현장의 모습입니다. 그릇장과 옷장, 수납장까지 짐을 옮긴 자리는 이렇게 정리해서 나갑니다.</p>
-
-    <div class="gal-grid">
-      <figure class="gal">
-        <div class="gal-shot">
-          <img src="finish-kitchen-drawer.jpg" alt="아일랜드 하부 서랍에 수저와 그릇을 칸별로 정리한 주방" loading="lazy" width="1000" height="1000" decoding="async">
-        </div>
-        <figcaption>아일랜드 그릇·수저 정리</figcaption>
-      </figure>
-
-      <figure class="gal">
-        <div class="gal-shot">
-          <img src="finish-dressroom.jpg" alt="드레스룸 스타일러 옆으로 의류를 옷걸이에 줄 맞춰 정돈한 모습" loading="lazy" width="1000" height="1000" decoding="async">
-        </div>
-        <figcaption>드레스룸·스타일러 정돈</figcaption>
-      </figure>
-
-      <figure class="gal">
-        <div class="gal-shot">
-          <img src="finish-kitchen-cabinet.jpg" alt="주방 상부장과 하부장에 그릇과 냄비를 종류별로 분류해 넣은 모습" loading="lazy" width="1000" height="1000" decoding="async">
-        </div>
-        <figcaption>주방 수납장 분류 정리</figcaption>
-      </figure>
-
-      <figure class="gal">
-        <div class="gal-shot">
-          <img src="finish-livingroom.jpg" alt="거실 벽면에 벽걸이 TV를 설치하고 바닥까지 마감한 모습" loading="lazy" width="1000" height="1000" decoding="async">
-        </div>
-        <figcaption>거실 설치·바닥 마감</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section tight" id="area">
-  <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>AREA</p>
-    <h2>서비스 가능 지역</h2>
-    <p class="sub">보관이사는 수도권 서부 11개 지역, 포장이사는 경기 북서부 3개 시에서 진행합니다.</p>
-
-    <div class="zone-panel">
-      <p class="zone-kicker">COVERAGE</p>
-
-      <ul class="zone-rows">
-        <li class="zone-row">
-          <div class="zone-id">
-            <span class="zone-name">경기 북서부</span>
-            <span class="zone-tag both">포장 + 보관</span>
+      <details class="acc" id="addon">
+        <summary>
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="13.5" r="4"/><path d="M7 7h.01M11 7h.01"/></svg></span>
+          <span class="acc-t">가전청소 · 에어컨 이전설치 안내</span>
+          <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="acc-body">
+          <h3 class="acc-h">생활가전 분해청소 · 에어컨 이전설치</h3>
+          <p class="acc-lead">이사 날 한 번에 예약하셔도 되고, 청소나 에어컨 이전설치만 따로 문의하셔도 됩니다. 마블익스프레스가 함께 일해 온 제휴 전문팀이 방문해, 이사와 가전을 따로 알아보실 필요 없이 원스탑으로 견적과 일정을 안내합니다.</p>
+          <div class="svc-grid">
+            <article class="svc" style="--accent:#f2a01a">
+              <div class="svc-head">
+                <span class="svc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="13.5" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
+                </span>
+                <h3>생활가전 분해청소</h3>
+              </div>
+              <p class="desc">세탁기·에어컨·건조기처럼 분해해서 씻어야 하는 가전을 전문 장비로 분해·세척·건조합니다. 이사 전 짐을 빼는 날, 새집 입주 전에 맞춰 진행할 수 있습니다.</p>
+              <ul>
+                <li>드럼·통돌이 세탁기, 건조기 분해 세척</li>
+                <li>벽걸이·스탠드 에어컨 분해 청소</li>
+                <li>이사 날 함께 진행 / 청소만 단독 진행</li>
+                <li>고양시·파주시·김포시 세탁기·에어컨 분해청소</li>
+              </ul>
+              <p class="svc-note">기종과 대수만 알려주시면 방문 가능한 날짜와 견적을 함께 안내해 드립니다.</p>
+            </article>
+            <article class="svc" style="--accent:#3f6b9c">
+              <div class="svc-head">
+                <span class="svc-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="8" rx="2.5"/><path d="M2.5 8.4h19"/><path d="M6.6 16.4c1.2 1.1 2.4 1.1 3.6 0s2.4-1.1 3.6 0 2.4 1.1 3.6 0"/></svg>
+                </span>
+                <h3>에어컨 이전설치</h3>
+              </div>
+              <p class="desc">이사할 때 에어컨을 떼어 새집에 다시 설치합니다. 벽걸이·스탠드·투인원·시스템에어컨까지 기종에 맞는 팀이 방문합니다.</p>
+              <ul>
+                <li>벽걸이 · 스탠드 · 투인원 · 시스템에어컨</li>
+                <li>철거부터 새집 재설치까지 한 번에</li>
+                <li>이사 날짜에 맞춘 일정 조율</li>
+                <li>고양시·파주시·김포시 에어컨 이전설치 (수도권 서부 협의)</li>
+              </ul>
+              <p class="svc-note">기종과 실외기 위치, 배관 길이를 알려주시면 견적이 더 정확해집니다.</p>
+            </article>
           </div>
-          <p class="zone-places">고양 · 파주 · 김포</p>
-        </li>
-        <li class="zone-row">
-          <div class="zone-id">
-            <span class="zone-name">서울 서부</span>
-            <span class="zone-tag">보관</span>
+        </div>
+      </details>
+
+      <details class="acc" id="area">
+        <summary>
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span class="acc-t">서비스 가능 지역 11곳</span>
+          <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-lead">보관이사는 수도권 서부 11개 지역, 포장이사는 경기 북서부 3개 시에서 진행합니다.</p>
+          <div class="zone-panel">
+            <p class="zone-kicker">COVERAGE</p>
+            <ul class="zone-rows">
+              <li class="zone-row">
+                <div class="zone-id">
+                  <span class="zone-name">경기 북서부</span>
+                  <span class="zone-tag both">포장 + 보관</span>
+                </div>
+                <p class="zone-places">고양 · 파주 · 김포</p>
+              </li>
+              <li class="zone-row">
+                <div class="zone-id">
+                  <span class="zone-name">서울 서부</span>
+                  <span class="zone-tag">보관</span>
+                </div>
+                <p class="zone-places">강서 · 양천 · 영등포 · 은평 · 마포 · 서대문</p>
+              </li>
+              <li class="zone-row">
+                <div class="zone-id">
+                  <span class="zone-name">인천 · 부천</span>
+                  <span class="zone-tag">보관</span>
+                </div>
+                <p class="zone-places">인천 서구 · 부천</p>
+              </li>
+            </ul>
+            <p class="zone-foot">같은 팀이 권역별로 움직이며, 포장이사는 경기 북서부에서 함께 진행합니다. 목록에 없는 지역은 전화로 가능 여부를 확인해 주세요.</p>
           </div>
-          <p class="zone-places">강서 · 양천 · 영등포 · 은평 · 마포 · 서대문</p>
-        </li>
-        <li class="zone-row">
-          <div class="zone-id">
-            <span class="zone-name">인천 · 부천</span>
-            <span class="zone-tag">보관</span>
+        </div>
+      </details>
+
+      <details class="acc" id="facility">
+        <summary>
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22v-8h6v8"/></svg></span>
+          <span class="acc-t">직영 보관창고 · 3중 관리</span>
+          <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p class="acc-lead">짐을 어디에 두는지 보이면 더 안심되십니다. 항온항습·캡스 24시간 경비·세스코 해충·살균 시스템을 갖춘 실내 보관창고와 전용 장비를 직접 운영합니다.</p>
+          <div class="facility">
+            <div class="facility-sys">
+              <p class="facility-sys-kicker">STORAGE CONTROL</p>
+              <p class="facility-sys-title">보관실내창고 <em>3중 관리 시스템</em></p>
+              <ul class="facility-sys-list">
+                <li>
+                  <span class="si" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V4a2 2 0 1 0-4 0v10.76a4.5 4.5 0 1 0 4 0z"/><path d="M12 9v6"/></svg>
+                  </span>
+                  <span class="st"><b>항온항습 시스템</b><span>온도와 습도를 일정하게 유지해 곰팡이·변형을 줄입니다.</span></span>
+                </li>
+                <li>
+                  <span class="si" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8z"/></svg>
+                  </span>
+                  <span class="st"><b>캡스 24시간 경비 시스템</b><span>출입과 침입을 24시간 감시합니다.</span></span>
+                </li>
+                <li>
+                  <span class="si" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg>
+                  </span>
+                  <span class="st"><b>세스코 해충·살균 시스템</b><span>정기 방제와 살균으로 해충·세균을 관리합니다.</span></span>
+                </li>
+              </ul>
+            </div>
+            <ul class="facility-caps">
+              <li><b>실내 랙 보관 창고</b><span>짐을 바닥에 두지 않고 랙에 올려 보관합니다.</span></li>
+              <li><b>전용 컨테이너 보관</b><span>보관 기간이 긴 짐은 컨테이너 단위로 나눠 둡니다.</span></li>
+              <li><b>사다리차 직접 운용</b><span>사다리차가 필요한 현장도 자체 장비로 진행합니다.</span></li>
+            </ul>
+            <p class="facility-note">사진은 실제 운영 중인 보관 창고와 장비입니다.</p>
           </div>
-          <p class="zone-places">인천 서구 · 부천</p>
-        </li>
-      </ul>
-
-      <p class="zone-foot">같은 팀이 권역별로 움직이며, 포장이사는 경기 북서부에서 함께 진행합니다. 목록에 없는 지역은 전화로 가능 여부를 확인해 주세요.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section tight" id="reviews">
-  <div class="wrap">
-    <div class="rev-head">
-      <div>
-        <p class="eyebrow"><span class="sq" aria-hidden="true"></span>REVIEWS</p>
-        <h2>짐싸·미소에 남겨주신<br>실제 고객 후기</h2>
-      </div>
-      <p class="rev-count">대표 <b>6</b>건 · 모두 <span class="st" aria-hidden="true">★</span><b>5.0</b></p>
-    </div>
-    <p class="sub">실제로 이사를 마치신 고객님이 짐싸·미소에 직접 남긴 후기 가운데 대표 후기를 옮겼습니다.</p>
-
-    <div class="rev-grid">
-      <article class="rev">
-        <div class="rev-top">
-          <span class="rev-stars">
-            <svg class="stars" viewBox="0 0 136 24" role="img" aria-label="별점 5.0점, 5점 만점">
-              <g fill="currentColor">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(28 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(56 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(84 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(112 0)"/>
-              </g>
-            </svg>
-            <b>5.0</b>
-          </span>
-          <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
         </div>
-        <blockquote class="rev-body">세입자가 거주하는 집에서 누수가 발생해 보관 이사를 진행했습니다. 견적 상담을 위해 방문하셨을 때도 빠르게 확인하고 바로 날짜를 잡아주셔서 일정 조율이 수월했습니다.</blockquote>
-        <div class="rev-meta">
-          <span class="rev-date mono">2025.03.25</span>
-          <span class="rev-sep" aria-hidden="true"></span>
-          <span class="rev-type">보관이사</span>
-          <span class="rev-tag">#빠른일정조율</span>
-        </div>
-      </article>
+      </details>
 
-      <article class="rev">
-        <div class="rev-top">
-          <span class="rev-stars">
-            <svg class="stars" viewBox="0 0 136 24" role="img" aria-label="별점 5.0점, 5점 만점">
-              <g fill="currentColor">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(28 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(56 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(84 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(112 0)"/>
-              </g>
-            </svg>
-            <b>5.0</b>
-          </span>
-          <span class="rev-src miso"><b>미소</b> 실이용 후기</span>
+      <details class="acc" id="reviews">
+        <summary>
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span>
+          <span class="acc-t">실제 고객 후기 6건</span>
+          <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="acc-body">
+          <p class="rev-count">대표 <b>6</b>건 · 모두 <span class="st" aria-hidden="true">★</span><b>5.0</b></p>
+          <p class="acc-lead">실제로 이사를 마치신 고객님이 짐싸·미소에 직접 남긴 후기 가운데 대표 후기를 옮겼습니다.</p>
+          <div class="rev-grid">
+            <article class="rev">
+              <div class="rev-top">
+                <span class="rev-stars" role="img" aria-label="별점 5.0점, 5점 만점">★ <b>5.0</b></span>
+                <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
+              </div>
+              <blockquote class="rev-body">세입자가 거주하는 집에서 누수가 발생해 보관 이사를 진행했습니다. 견적 상담을 위해 방문하셨을 때도 빠르게 확인하고 바로 날짜를 잡아주셔서 일정 조율이 수월했습니다.</blockquote>
+              <div class="rev-meta">
+                <span class="rev-date mono">2025.03.25</span>
+                <span class="rev-sep" aria-hidden="true"></span>
+                <span class="rev-type">보관이사</span>
+                <span class="rev-tag">#빠른일정조율</span>
+              </div>
+            </article>
+            <article class="rev">
+              <div class="rev-top">
+                <span class="rev-stars" role="img" aria-label="별점 5.0점, 5점 만점">★ <b>5.0</b></span>
+                <span class="rev-src miso"><b>미소</b> 실이용 후기</span>
+              </div>
+              <blockquote class="rev-body">팀장님 포함해서 이모님과 직원분들 사소한 거 하나하나까지 신경써주시고 너무 친절하고 좋았습니다! 저희가 이사 전 발견하지 못했던 하자도 찾아서 먼저 얘기해주시고 이사 오기 전 세입자들이 있어 입주청소를 못했는데 간단하게나마 밀대로 다 닦고 해주셨어요</blockquote>
+              <div class="rev-meta">
+                <span class="rev-date mono">2026.05.30</span>
+                <span class="rev-sep" aria-hidden="true"></span>
+                <span class="rev-type">서울 강서구</span>
+                <span class="rev-tag">#하자체크</span>
+              </div>
+            </article>
+            <article class="rev">
+              <div class="rev-top">
+                <span class="rev-stars" role="img" aria-label="별점 5.0점, 5점 만점">★ <b>5.0</b></span>
+                <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
+              </div>
+              <blockquote class="rev-body">어려운 부탁에도 짜증 화 없고 추가금 없고 친절해서 너무 좋았어요</blockquote>
+              <div class="rev-meta">
+                <span class="rev-date mono">2025.06.02</span>
+                <span class="rev-sep" aria-hidden="true"></span>
+                <span class="rev-type">가정이사</span>
+                <span class="rev-tag">#추가금없음</span>
+              </div>
+            </article>
+            <article class="rev">
+              <div class="rev-top">
+                <span class="rev-stars" role="img" aria-label="별점 5.0점, 5점 만점">★ <b>5.0</b></span>
+                <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
+              </div>
+              <blockquote class="rev-body">사다리차 이사가 안 돼서 엘베 이사로 갑자기 바뀌었는데 적은 인원으로도 늦게까지 이사해주셔서 감사해요. 다음에 이사할 때도 또 할 것 같아요 감사합니다!</blockquote>
+              <div class="rev-meta">
+                <span class="rev-date mono">2025.06.12</span>
+                <span class="rev-sep" aria-hidden="true"></span>
+                <span class="rev-type">가정이사</span>
+                <span class="rev-tag">#일정변경대응</span>
+              </div>
+            </article>
+            <article class="rev">
+              <div class="rev-top">
+                <span class="rev-stars" role="img" aria-label="별점 5.0점, 5점 만점">★ <b>5.0</b></span>
+                <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
+              </div>
+              <blockquote class="rev-body">이번에 포장이사 서비스를 이용했는데 정말 전문적이어서 감동했습니다. 특히 정리를 맡아주신 분의 섬세한 정리 능력이 정말 뛰어나셨습니다. 이전 집에서의 모든 배치를 그대로 재현해 주셔서 이사 후에도 물건을 바로바로 찾을 수 있었습니다.</blockquote>
+              <div class="rev-meta">
+                <span class="rev-date mono">2024.11.01</span>
+                <span class="rev-sep" aria-hidden="true"></span>
+                <span class="rev-type">가정이사</span>
+                <span class="rev-tag">#꼼꼼한정리</span>
+              </div>
+            </article>
+            <article class="rev">
+              <div class="rev-top">
+                <span class="rev-stars" role="img" aria-label="별점 5.0점, 5점 만점">★ <b>5.0</b></span>
+                <span class="rev-src miso"><b>미소</b> 실이용 후기</span>
+              </div>
+              <blockquote class="rev-body">덕분에 신속하고 정확하며, 깔끔한 이사였습니다. 다음에 또 이사갈 때 믿고 연락드릴게요^^ 감사합니다.</blockquote>
+              <div class="rev-meta">
+                <span class="rev-date mono">2025.01.20</span>
+                <span class="rev-sep" aria-hidden="true"></span>
+                <span class="rev-type">경기 고양시 덕양구</span>
+                <span class="rev-tag">#신속정확</span>
+              </div>
+            </article>
+          </div>
+          <p class="rev-note">출처: 짐싸·미소 실제 이용 후기(별점 5.0) · 일부 긴 후기는 핵심 문장만 인용했습니다.</p>
         </div>
-        <blockquote class="rev-body">팀장님 포함해서 이모님과 직원분들 사소한 거 하나하나까지 신경써주시고 너무 친절하고 좋았습니다! 저희가 이사 전 발견하지 못했던 하자도 찾아서 먼저 얘기해주시고 이사 오기 전 세입자들이 있어 입주청소를 못했는데 간단하게나마 밀대로 다 닦고 해주셨어요</blockquote>
-        <div class="rev-meta">
-          <span class="rev-date mono">2026.05.30</span>
-          <span class="rev-sep" aria-hidden="true"></span>
-          <span class="rev-type">서울 강서구</span>
-          <span class="rev-tag">#하자체크</span>
-        </div>
-      </article>
+      </details>
 
-      <article class="rev">
-        <div class="rev-top">
-          <span class="rev-stars">
-            <svg class="stars" viewBox="0 0 136 24" role="img" aria-label="별점 5.0점, 5점 만점">
-              <g fill="currentColor">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(28 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(56 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(84 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(112 0)"/>
-              </g>
-            </svg>
-            <b>5.0</b>
-          </span>
-          <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
+      <details class="acc" id="facts">
+        <summary>
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+          <span class="acc-t">사업자 · 허가 정보</span>
+          <svg class="acc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </summary>
+        <div class="acc-body">
+          <div class="facts" aria-label="마블익스프레스 신뢰 요약">
+            <h3>마블익스프레스 신뢰 요약</h3>
+            <dl>
+              <div class="fact"><dt>허가 · 시설</dt><dd>화물자동차운송주선사업 허가 업체(사업자등록번호 141-05-98168) · 직영 실내 보관창고 운영</dd></div>
+              <div class="fact"><dt>보험 · 보상</dt><dd>이사화물 배상책임보험 · 적재물 배상책임보험 가입 / 이사 후 파손·하자 확인 시 현장 팀장 직통 A/S 상담</dd></div>
+              <div class="fact"><dt>플랫폼 실제 평가</dt><dd>다이사 평점 4.8점(후기 105건) · 미소 평점 4.57점(후기 46건) — 2027년 1월 기준</dd></div>
+              <div class="fact"><dt>서비스 지역</dt><dd>포장이사: 고양시·파주시·김포시 3개 지역 / 보관이사: 고양시·파주시·김포시, 서울 강서구·양천구·영등포구·은평구·마포구·서대문구, 부천시, 인천 서구 11개 지역</dd></div>
+              <div class="fact"><dt>상담 · 예약</dt><dd>010-4650-2424 (전화·문자) · 경기도 고양시 일산동구 고봉로770번길 225-2 (성석동)</dd></div>
+            </dl>
+          </div>
+          <div class="acc-sub" id="promise">
+            <h3 class="acc-h">안심하고 맡기실 수 있게</h3>
+            <p class="acc-lead">짐은 한 번 옮기면 되돌릴 수 없습니다. 그래서 준비와 설명을 먼저 챙깁니다.</p>
+            <div class="trust-grid">
+              <article class="trust-card">
+                <span class="ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <h3>배상책임보험 가입</h3>
+                <p>이사화물·적재물 배상책임보험에 가입되어 있어, 운반 중 생길 수 있는 사고에 대비합니다.</p>
+              </article>
+              <article class="trust-card">
+                <span class="ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01 9 11.01"/></svg>
+                </span>
+                <h3>깔끔한 마무리</h3>
+                <p>포장지와 테이프까지 걷어내고 나갑니다. 짐을 옮긴 자리까지 정돈해서 마무리합니다.</p>
+              </article>
+              <article class="trust-card">
+                <span class="ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+                </span>
+                <h3>투명한 상담</h3>
+                <p>지역과 일정, 짐 규모를 확인하고 견적 항목을 하나씩 안내합니다. 진행 전에 총액을 먼저 말씀드립니다.</p>
+              </article>
+            </div>
+          </div>
         </div>
-        <blockquote class="rev-body">어려운 부탁에도 짜증 화 없고 추가금 없고 친절해서 너무 좋았어요</blockquote>
-        <div class="rev-meta">
-          <span class="rev-date mono">2025.06.02</span>
-          <span class="rev-sep" aria-hidden="true"></span>
-          <span class="rev-type">가정이사</span>
-          <span class="rev-tag">#추가금없음</span>
-        </div>
-      </article>
+      </details>
 
-      <article class="rev">
-        <div class="rev-top">
-          <span class="rev-stars">
-            <svg class="stars" viewBox="0 0 136 24" role="img" aria-label="별점 5.0점, 5점 만점">
-              <g fill="currentColor">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(28 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(56 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(84 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(112 0)"/>
-              </g>
-            </svg>
-            <b>5.0</b>
-          </span>
-          <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
-        </div>
-        <blockquote class="rev-body">사다리차 이사가 안 돼서 엘베 이사로 갑자기 바뀌었는데 적은 인원으로도 늦게까지 이사해주셔서 감사해요. 다음에 이사할 때도 또 할 것 같아요 감사합니다!</blockquote>
-        <div class="rev-meta">
-          <span class="rev-date mono">2025.06.12</span>
-          <span class="rev-sep" aria-hidden="true"></span>
-          <span class="rev-type">가정이사</span>
-          <span class="rev-tag">#일정변경대응</span>
-        </div>
-      </article>
-
-      <article class="rev">
-        <div class="rev-top">
-          <span class="rev-stars">
-            <svg class="stars" viewBox="0 0 136 24" role="img" aria-label="별점 5.0점, 5점 만점">
-              <g fill="currentColor">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(28 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(56 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(84 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(112 0)"/>
-              </g>
-            </svg>
-            <b>5.0</b>
-          </span>
-          <span class="rev-src zip"><b>짐싸</b> 실이용 후기</span>
-        </div>
-        <blockquote class="rev-body">이번에 포장이사 서비스를 이용했는데 정말 전문적이어서 감동했습니다. 특히 정리를 맡아주신 분의 섬세한 정리 능력이 정말 뛰어나셨습니다. 이전 집에서의 모든 배치를 그대로 재현해 주셔서 이사 후에도 물건을 바로바로 찾을 수 있었습니다.</blockquote>
-        <div class="rev-meta">
-          <span class="rev-date mono">2024.11.01</span>
-          <span class="rev-sep" aria-hidden="true"></span>
-          <span class="rev-type">가정이사</span>
-          <span class="rev-tag">#꼼꼼한정리</span>
-        </div>
-      </article>
-
-      <article class="rev">
-        <div class="rev-top">
-          <span class="rev-stars">
-            <svg class="stars" viewBox="0 0 136 24" role="img" aria-label="별점 5.0점, 5점 만점">
-              <g fill="currentColor">
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(28 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(56 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(84 0)"/>
-                <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" transform="translate(112 0)"/>
-              </g>
-            </svg>
-            <b>5.0</b>
-          </span>
-          <span class="rev-src miso"><b>미소</b> 실이용 후기</span>
-        </div>
-        <blockquote class="rev-body">덕분에 신속하고 정확하며, 깔끔한 이사였습니다. 다음에 또 이사갈 때 믿고 연락드릴게요^^ 감사합니다.</blockquote>
-        <div class="rev-meta">
-          <span class="rev-date mono">2025.01.20</span>
-          <span class="rev-sep" aria-hidden="true"></span>
-          <span class="rev-type">경기 고양시 덕양구</span>
-          <span class="rev-tag">#신속정확</span>
-        </div>
-      </article>
-    </div>
-
-    <p class="rev-note">출처: 짐싸·미소 실제 이용 후기(별점 5.0) · 일부 긴 후기는 핵심 문장만 인용했습니다.</p>
-  </div>
-</section>
-
-<section class="section" id="promise">
-  <div class="wrap">
-    <p class="eyebrow"><span class="sq" aria-hidden="true"></span>WHY</p>
-    <h2>안심하고 맡기실 수 있게</h2>
-    <p class="sub">짐은 한 번 옮기면 되돌릴 수 없습니다. 그래서 준비와 설명을 먼저 챙깁니다.</p>
-
-    <div class="trust-grid">
-      <article class="trust-card">
-        <span class="ring" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M9 12l2 2 4-4"/>
-          </svg>
-        </span>
-        <h3>배상책임보험 가입</h3>
-        <p>이사화물·적재물 배상책임보험에 가입되어 있어, 운반 중 생길 수 있는 사고에 대비합니다.</p>
-      </article>
-
-      <article class="trust-card">
-        <span class="ring" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-            <path d="M22 4 12 14.01 9 11.01"/>
-          </svg>
-        </span>
-        <h3>깔끔한 마무리</h3>
-        <p>포장지와 테이프까지 걷어내고 나갑니다. 짐을 옮긴 자리까지 정돈해서 마무리합니다.</p>
-      </article>
-
-      <article class="trust-card">
-        <span class="ring" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            <path d="M8 9h8M8 13h5"/>
-          </svg>
-        </span>
-        <h3>투명한 상담</h3>
-        <p>지역과 일정, 짐 규모를 확인하고 견적 항목을 하나씩 안내합니다. 진행 전에 총액을 먼저 말씀드립니다.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -1626,54 +1227,15 @@
   </a>
 </div>
 
-<section class="section tight" id="contact">
-  <div class="wrap">
-    <div class="band">
-      <h2>이사 날짜만 정해지면<br>나머지는 저희가 챙깁니다</h2>
-      <p>보관이사·포장이사는 물론 생활가전 분해청소·에어컨 이전설치까지, 전화와 문자로 상담하실 수 있습니다.</p>
-      <a class="phone" href="tel:01046502424">010-4650-2424</a>
-      <div class="cta-row">
-        <a class="btn btn-amber" href="tel:01046502424">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          전화 걸기
-        </a>
-        <a class="btn btn-ghost" href="sms:01046502424">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          문자 보내기
-        </a>
-      </div>
-
-      <div class="checklist">
-        <strong>문자로 보내실 때 이렇게 적어주시면 빠릅니다</strong>
-        <ul>
-          <li>이사 날짜 (또는 공사 기간)</li>
-          <li>출발지 · 도착지 지역</li>
-          <li>평수 또는 짐 규모</li>
-          <li>엘리베이터 유무</li>
-          <li>보관이사라면 필요한 보관 기간</li>
-          <li>가전청소·에어컨 이전설치만 문의하실 때는 기종과 대수</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
+<footer id="contact">
   <div class="wrap">
     <p class="foot-brand">마블익스프레스</p>
     <p class="foot-meta">
-      <b>보관이사 · 포장이사 · 생활가전 청소</b><br>
-      <b>주소</b> 경기도 고양시 일산동구 고봉로770번길 225-2 (성석동)<br>
-      <b>대표</b> 김용곤 · <b>사업자등록번호</b> 141-05-98168<br>
-      보관이사: 경기 북서부(고양·파주·김포) · 서울 서부(강서·양천·영등포·은평·마포·서대문) · 인천·부천(인천 서구·부천)<br>
-      포장이사: 고양 · 파주 · 김포<br>
-      생활가전 분해청소 · 에어컨 이전설치: 고양 · 파주 · 김포 (수도권 서부 협의)
+      경기도 고양시 일산동구 고봉로770번길 225-2 (성석동)<br>
+      대표 김용곤 · 사업자등록번호 141-05-98168<br>
+      보관이사 수도권 서부 11개 지역 · 포장이사 고양·파주·김포 · 가전청소·에어컨 이전설치 고양·파주·김포
     </p>
-    <p class="foot-phone">상담·견적 <a href="tel:01046502424">010-4650-2424</a> <span style="color:var(--muted);font-weight:400;font-size:12.5px">(전화·문자)</span></p>
+    <p class="foot-phone">상담·견적 <a href="tel:01046502424">010-4650-2424</a> <span style="color:var(--muted);font-weight:400;font-size:11.5px">(전화·문자)</span></p>
   </div>
 </footer>
 
@@ -1802,7 +1364,7 @@
   if (smsBtn) {
     smsBtn.addEventListener('click', function () {
       refresh();
-      showToast('문자 앱이 안 열리면 <b>‘문자 내용 복사’</b>를 눌러 붙여넣어 주세요.');
+      showToast('문자 앱이 안 열리면 <b>‘내용 복사’</b>를 눌러 붙여넣어 주세요.');
     });
   }
 
@@ -1834,6 +1396,23 @@
   }
 
   refresh();
+})();
+
+/* 광고·외부 링크의 해시(#apply·#service·#facility·#addon 등)가 접힌 상세 안내를 가리키면 자동으로 펼친다 */
+(function () {
+  function openHashTarget() {
+    var h = location.hash ? location.hash.slice(1) : '';
+    if (!h) return;
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(h)); } catch (e) { el = null; }
+    if (!el) return;
+    var d = el.tagName === 'DETAILS' ? el : (el.closest ? el.closest('details') : null);
+    if (!d) return;
+    if (!d.open) d.open = true;
+    requestAnimationFrame(function () { el.scrollIntoView(); });
+  }
+  openHashTarget();
+  window.addEventListener('hashchange', openHashTarget);
 })();
 </script>
 
